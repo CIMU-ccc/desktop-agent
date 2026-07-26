@@ -60,7 +60,7 @@
     "@langchain/langgraph": "^1.0.0",
     "@langchain/openai": "^1.0.0",
     "jsonrepair": "^3.14.1",
-    "langchain": "^1.0.0",
+    "langchain": "^1.5.4",
     "mammoth": "^1.12.0",
     "zod": "^4.4.3"
   },
