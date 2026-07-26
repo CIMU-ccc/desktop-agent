@@ -1,0 +1,44 @@
+{
+  "4": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "character_turnaround_source.png"
+    }
+  },
+  "5": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ],
+      "width": 565,
+      "height": 941,
+      "x": 1008,
+      "y": 0
+    }
+  },
+  "6": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "5",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 768,
+      "height": 1280,
+      "crop": "disabled"
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_stage3_side_comfy_source",
+      "images": [
+        "6",
+        0
+      ]
+    }
+  }
+}

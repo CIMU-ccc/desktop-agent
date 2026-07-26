@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>剧本Agent</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div><strong>剧本Agent</strong><small>本地优先 · LC 多智能体</small></div>
+        </div>
+
+        <button class="new-chat-button" id="new-chat-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          新对话
+        </button>
+
+        <div class="sidebar-section">
+          <span class="section-label">工作区</span>
+          <button class="conversation-item workspace-nav hidden" id="chat-workspace-button" type="button">
+            <span class="conversation-dot"></span><span id="conversation-title">新的想法</span>
+          </button>
+          <button class="conversation-item workspace-nav active" id="script-workspace-button" type="button">
+            <span class="feature-icon">制</span><span>正式制作</span>
+          </button>
+          <button class="conversation-item workspace-nav" id="test-workspace-button" type="button">
+            <span class="feature-icon">测</span><span>测试实验室</span>
+          </button>
+          <button class="conversation-item workspace-nav hidden" id="control-workspace-button" type="button">
+            <span class="feature-icon">控</span><span>Agent 控制</span>
+          </button>
+          <button class="conversation-item workspace-nav hidden" id="memory-workspace-button" type="button">
+            <span class="feature-icon">忆</span><span>项目记忆</span>
+          </button>
+        </div>
+
+        <div class="sidebar-section conversation-history-section">
+          <span class="section-label">最近对话</span>
+          <div class="conversation-history" id="conversation-history" aria-live="polite"></div>
+          <p class="conversation-history-empty" id="conversation-history-empty">当前还没有已保存的对话</p>
+        </div>
+
+        <div class="sidebar-spacer"></div>
+        <div class="local-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2M6 10h12v10H6z" /></svg>
+          密钥由系统加密并保存在本机
+        </div>
+        <button class="sidebar-action" id="open-settings" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" />
+            <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.09A1.7 1.7 0 0 0 8.95 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3v-4h.09A1.7 1.7 0 0 0 4.6 8.95a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 8.95 4.6 1.7 1.7 0 0 0 9.98 3.04V3h4v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9c.12.38.42.68.8.84.2.08.42.13.65.13H21v4h-.09A1.7 1.7 0 0 0 19.4 15Z" />
+          </svg>
+          设置 <span class="status-dot" id="api-status-dot"></span>
+        </button>
+      </aside>
+
+      <main class="main-panel hidden" id="chat-workspace">
+        <header class="topbar">
+          <div><h1 id="page-title">新对话</h1><p>和你的 Agent 一起把事情向前推</p></div>
+          <button class="model-pill model-settings-trigger" id="model-pill" type="button">
+            <span class="pulse"></span><span id="model-name">尚未配置模型</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4" /></svg>
+          </button>
+        </header>
+
+        <section class="chat-scroll" id="chat-scroll" tabindex="0" aria-label="普通对话消息">
+          <div class="empty-state" id="empty-state">
+            <div class="agent-orb" aria-hidden="true">
+              <span class="orb-core"></span><span class="orb-ring one"></span><span class="orb-ring two"></span>
+            </div>
+            <p class="eyebrow">YOUR DESKTOP AGENT</p>
+            <h2>今天想一起做点什么？</h2>
+            <p class="empty-copy">可以从一个问题、一段草稿，或者一个还没想清楚的念头开始。</p>
+            <div class="suggestions">
+              <button type="button" data-prompt="帮我把今天要做的事情整理成一个清晰的计划"><span>规划</span>整理今天的任务</button>
+              <button type="button" data-prompt="我有一个想法，请通过提问帮我把它梳理清楚"><span>思考</span>帮我梳理一个想法</button>
+              <button type="button" data-prompt="帮我写一个简洁、友好的项目介绍初稿"><span>写作</span>起草一段项目介绍</button>
+            </div>
+          </div>
+          <div class="messages" id="messages" aria-live="polite"></div>
+        </section>
+
+        <footer class="composer-wrap">
+          <div class="composer" id="composer">
+            <textarea id="message-input" rows="1" maxlength="20000" placeholder="给 Agent 发消息…" aria-label="消息"></textarea>
+            <div class="composer-bottom">
+              <span class="composer-hint">Enter 发送 · Shift + Enter 换行</span>
+              <button class="send-button" id="send-button" type="button" aria-label="发送">
+                <svg class="send-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7M12 5v14" /></svg>
+                <svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1" /></svg>
+              </button>
+            </div>
+          </div>
+          <p class="disclaimer">Agent 可能会犯错，重要信息请核实。</p>
+        </footer>
+      </main>
+
+      <main class="script-workspace" id="script-workspace">
+        <header class="topbar">
+          <div><h1 id="script-workspace-title">正式制作</h1><p id="script-workspace-subtitle">发送剧本并与总控 Agent 对话，确认细节后开始多智能体制作</p></div>
+          <span class="script-environment-badge formal" id="script-environment-badge">正式项目</span>
+          <button class="model-pill model-settings-trigger" id="script-model-pill" type="button">
+            <span class="pulse"></span><span id="script-model-name">尚未配置模型</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4" /></svg>
+          </button>
+        </header>
+
+        <section class="script-chat-scroll" id="script-chat-scroll" tabindex="0" aria-label="剧本对话消息">
+          <div class="script-conversation">
+            <article class="script-message assistant intro-message">
+              <div class="script-avatar">总</div>
+              <div class="script-bubble">
+                <div class="script-speaker">剧本Agent</div>
+                <h2>直接和我说就好，剧本附件随时都可以补充。</h2>
+                <p>普通问题、剧本讨论和项目进度都能直接聊。只有你明确要求开始制作时，我才会确认细节并把任务交给角色、场景和关键道具 Agent。</p>
+                <section class="upload-card" id="upload-card">
+                  <div class="upload-mark">文</div>
+                  <div class="upload-copy"><h3>添加可选剧本附件</h3><p>支持 TXT、Markdown、Fountain、FDX 和 DOCX；添加后仍可继续输入文字，不会自动开始制作。</p></div>
+                  <button class="primary-button" id="choose-script" type="button">添加剧本</button>
+                  <button class="secondary-button hidden" id="choose-test-script" type="button" tabindex="-1">选择独立测试剧本</button>
+                </section>
+              </div>
+            </article>
+
+            <article class="script-message user hidden" id="file-card">
+              <div class="script-avatar">你</div>
+              <div class="script-bubble file-message-bubble">
+                <div class="file-type" id="file-extension">TXT</div>
+                <div class="file-details"><strong id="file-name"></strong><span id="file-meta"></span><small class="script-mode-badge hidden" id="script-mode-badge"></small></div>
+                <button class="secondary-button compact" id="change-script" type="button">更换</button>
+              </div>
+            </article>
+
+            <article class="script-message assistant hidden" id="style-card">
+              <div class="script-avatar">总</div>
+              <div class="script-bubble style-card">
+                <div class="card-heading"><div class="script-speaker">总控美术 Agent</div><span class="structured-chip">STRUCTURED</span></div>
+                <div class="style-loading" id="style-loading"><span class="spinner"></span>我正在阅读剧本并准备风格问题…</div>
+                <div class="style-content hidden" id="style-content">
+                  <p class="script-understanding" id="script-understanding"></p>
+                  <h3 id="style-question"></h3>
+                  <div class="style-options" id="style-options"></div>
+                  <p class="style-chat-hint" id="style-hint"></p>
+                </div>
+              </div>
+            </article>
+
+            <article class="script-message assistant hidden" id="progress-card">
+              <div class="script-avatar">总</div>
+              <div class="script-bubble progress-card">
+                <div class="progress-heading">
+                  <div><div class="script-speaker">Agent 协作进度</div><h3 id="progress-title">正在分析剧本</h3></div>
+                  <button class="secondary-button compact" id="cancel-analysis" type="button">停止</button>
+                </div>
+                <div class="progress-track"><span id="progress-bar"></span></div>
+                <p class="progress-message" id="progress-message"></p>
+                <div class="agent-grid">
+                  <article class="agent-status running" id="director-status"><span class="agent-monogram">总</span><div><strong>总控 Agent</strong><small>剧本切片与事实整理</small></div><i></i></article>
+                  <article class="agent-status" id="character-status"><span class="agent-monogram">角</span><div><strong>角色 Agent</strong><small>等待结构化数据</small></div><i></i></article>
+                  <article class="agent-status" id="scene-status"><span class="agent-monogram">景</span><div><strong>场景 Agent</strong><small>等待结构化数据</small></div><i></i></article>
+                  <article class="agent-status" id="prop-status"><span class="agent-monogram">物</span><div><strong>道具 Agent</strong><small>等待结构化数据</small></div><i></i></article>
+                </div>
+              </div>
+            </article>
+
+            <p class="workflow-error" id="workflow-error" role="alert"></p>
+
+            <article class="script-message assistant hidden" id="results-section">
+              <div class="script-avatar">总</div>
+              <div class="script-bubble results-section">
+                <div class="results-heading">
+                  <div><div class="script-speaker">总控美术 Agent</div><h2>质量审查与交付完成</h2><p id="result-summary"></p></div>
+                  <button class="secondary-button" id="copy-json" type="button">复制全部 JSON</button>
+                </div>
+                <section class="workspace-run-report project hidden" id="project-run-report">
+                  <div>
+                    <strong>正式项目文件已归档</strong>
+                    <p id="project-run-summary"></p>
+                    <code id="project-run-path"></code>
+                  </div>
+                  <button class="secondary-button compact" id="copy-project-run-path" type="button">复制项目目录</button>
+                </section>
+                <section class="test-run-report hidden" id="test-run-report">
+                  <div>
+                    <strong>独立测试数据已归档</strong>
+                    <p id="test-run-summary"></p>
+                    <code id="test-run-path"></code>
+                  </div>
+                  <button class="secondary-button compact" id="copy-test-run-path" type="button">复制数据目录</button>
+                </section>
+                <div class="quality-delivery hidden" id="quality-delivery">
+                  <section class="quality-message passed"><strong>合格交付</strong><p id="quality-passed-message"></p></section>
+                  <section class="quality-message failed"><strong>人工接管提醒</strong><p id="quality-failed-message"></p></section>
+                  <div class="quality-filters">
+                    <button class="active" type="button" data-quality-filter="passed">只看合格 <span id="quality-passed-count">0</span></button>
+                    <button type="button" data-quality-filter="failed">只看未合格 <span id="quality-failed-count">0</span></button>
+                    <button type="button" data-quality-filter="pending">待人工选择 <span id="quality-pending-count">0</span></button>
+                  </div>
+                </div>
+                <div class="manual-generation-actions hidden" id="manual-generation-actions">
+                  <div><strong>人工选择生成</strong><small id="manual-generation-summary">请选择需要提交给 ComfyUI 的角色、场景或道具。</small></div>
+                  <button class="secondary-button compact" id="select-all-generation" type="button">全选待生成</button>
+                  <button class="primary-button compact" id="generate-selected" type="button" disabled>生成已选项</button>
+                </div>
+                <div class="result-tabs">
+                  <button class="active" type="button" data-result-tab="characters">角色 <span id="character-count">0</span></button>
+                  <button type="button" data-result-tab="scenes">场景 <span id="scene-count">0</span></button>
+                  <button type="button" data-result-tab="props">关键道具 <span id="prop-count">0</span></button>
+                </div>
+                <div class="result-list" id="result-list"></div>
+              </div>
+            </article>
+            <div id="script-followup-messages"></div>
+          </div>
+        </section>
+
+        <footer class="script-reply-wrap">
+          <div class="pending-attachment hidden" id="pending-attachment">
+            <span class="file-type" id="pending-file-extension">TXT</span>
+            <div><strong id="pending-file-name"></strong><small id="pending-file-meta"></small></div>
+            <button type="button" id="remove-pending-attachment" aria-label="移除附件">×</button>
+          </div>
+          <div class="script-reply-composer">
+            <button class="script-attach-button" id="script-attach" type="button" aria-label="选择剧本">+</button>
+            <textarea id="script-reply" rows="1" placeholder="输入制作要求，也可以先添加剧本附件…"></textarea>
+            <button class="send-button" id="script-send" type="button" aria-label="发送消息">
+              <svg class="send-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7M12 5v14" /></svg>
+              <svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1" /></svg>
+            </button>
+          </div>
+          <p class="disclaimer">附件不是必需项；只有确认制作后才会启动分析与出图。</p>
+        </footer>
+      </main>
+
+      <main class="control-workspace hidden" id="control-workspace">
+        <header class="topbar">
+          <div><h1>Agent 控制</h1><p>约束资产类型、隔离数据包并管理 ComfyUI 提示词模板</p></div>
+          <span class="control-badge">STYLE-CHAIN ONLY</span>
+        </header>
+        <section class="control-scroll" id="control-scroll" tabindex="0" aria-label="Agent 控制页面">
+          <div class="control-container" id="agent-control-form">
+            <section class="control-hero">
+              <div><p class="eyebrow">ISOLATED ASSET PIPELINE</p><h2>只串联风格，不串联资产数据</h2><p>总控先锁定风格圣经，再把角色、场景、道具事实分别交给三个子 Agent。任何模板都不能突破类别隔离、事实忠实和安全规则。</p></div>
+              <label class="template-priority"><input id="prefer-prompt-templates" type="checkbox" /><span><strong>优先使用提示词模板</strong><small>关闭后模板只作为参考，默认约束优先。</small></span></label>
+            </section>
+            <div class="asset-contracts">
+              <article><span>角</span><div><strong>角色 Agent</strong><p id="character-view-contract-description">正面基准 + 侧面独立视图；背面已暂停，不作为生成、审查或交付门槛。</p></div></article>
+              <article><span>景</span><div><strong>场景 Agent</strong><p>横向全景建立镜头；锁定空间结构、光源方向和固定地标。</p></div></article>
+              <article><span>物</span><div><strong>道具 Agent</strong><p>同一道具正面、侧面、背面三视图；锁定材质、比例和磨损。</p></div></article>
+            </div>
+            <label class="template-editor"><span><strong>角色 Agent 模板</strong><small>可使用英文描述三视图布局；角色事实由隔离数据包自动注入。</small></span><textarea id="character-prompt-template" rows="8" maxlength="12000"></textarea></label>
+            <label class="template-editor"><span><strong>场景 Agent 模板</strong><small>建议强调 panoramic establishing shot、空间层次和分镜连续性。</small></span><textarea id="scene-prompt-template" rows="8" maxlength="12000"></textarea></label>
+            <label class="template-editor"><span><strong>道具 Agent 模板</strong><small>建议强调 single object、orthographic three-view sheet 和材质一致性。</small></span><textarea id="prop-prompt-template" rows="8" maxlength="12000"></textarea></label>
+            <p class="control-status" id="agent-control-status"></p>
+            <div class="control-actions"><button class="secondary-button" id="reset-agent-control" type="button">恢复默认模板</button><span>随“保存设置”一起生效</span></div>
+          </div>
+        </section>
+      </main>
+
+      <main class="memory-workspace hidden" id="memory-workspace">
+        <header class="topbar">
+          <div><h1>项目记忆</h1><p>查看剧本根分支、版本、制作运行与哈希摘要</p></div>
+          <button class="secondary-button compact" id="refresh-memory" type="button">刷新记忆</button>
+        </header>
+        <section class="memory-scroll" id="memory-scroll" tabindex="0" aria-label="项目记忆管理">
+          <div class="memory-container">
+            <section class="memory-overview">
+              <div>
+                <p class="eyebrow">LOCAL ENCRYPTED MEMORY</p>
+                <h2>剧本只保留一个根，重复制作进入时间分支</h2>
+                <p>正文、摘要和结构化结果加密存储；页面只显示经过权限过滤的摘要和哈希。</p>
+              </div>
+              <div class="memory-stats" id="memory-stats"></div>
+            </section>
+            <div class="memory-search-row">
+              <input id="memory-search" type="search" maxlength="2000" placeholder="搜索当前剧本的角色、场景、道具、进度或摘要哈希…" />
+              <button class="primary-button compact" id="search-memory" type="button">搜索</button>
+            </div>
+            <p class="memory-status" id="memory-status"></p>
+            <div class="memory-layout">
+              <aside class="memory-script-list" id="memory-script-list"></aside>
+              <section class="memory-detail" id="memory-detail">
+                <div class="memory-empty">选择一个剧本根分支查看版本和制作记录。</div>
+              </section>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="settings-dialog" id="settings-dialog">
+      <form id="settings-form">
+        <div class="dialog-header">
+          <div><p class="eyebrow">SCRIPT AGENT CONFIGURATION</p><h2>剧本Agent 设置</h2><p>模型、Agent、工作流、记忆和数据管理。</p></div>
+          <button class="icon-button" id="close-settings" type="button" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+        </div>
+        <nav class="settings-category-nav" aria-label="设置一级分类">
+          <button class="active" type="button" data-settings-category="general">常规</button>
+          <button type="button" data-settings-category="models">模型与 API</button>
+          <button type="button" data-settings-category="agents">Agent 分配</button>
+          <button type="button" data-settings-category="templates">提示词模板</button>
+          <button type="button" data-settings-category="comfy">ComfyUI 工作流</button>
+          <button type="button" data-settings-category="memory">记忆与上下文</button>
+          <button type="button" data-settings-category="operations">运行与诊断</button>
+          <button type="button" data-settings-category="testing">测试</button>
+          <button type="button" data-settings-category="storage">存储与安全</button>
+        </nav>
+
+        <section class="settings-pane active" data-settings-pane="general">
+          <div class="settings-pane-heading"><h3>常规</h3><p>本地服务状态与基础行为。</p></div>
+          <div class="backend-status-card"><span class="status-dot" id="backend-status-dot"></span><div><strong>FastAPI 本地上下文服务</strong><p id="backend-status-text">正在检查…</p></div></div>
+          <label class="field settings-system-prompt"><span>通用系统提示词</span><textarea id="system-prompt" name="systemPrompt" rows="5"></textarea></label>
+        </section>
+
+        <section class="settings-pane" data-settings-pane="models">
+        <div class="api-pool-heading">
+          <div><strong>API 连接池</strong><small>每条连接的密钥独立加密；同一连接可以分配给多个 Agent。</small></div>
+          <button class="secondary-button compact" id="add-api-profile" type="button">+ 添加 API</button>
+        </div>
+        <small class="configuration-notice" id="configuration-notice"></small>
+        <div class="api-profiles" id="api-profiles"></div>
+        </section>
+
+        <section class="agent-routing-section settings-pane" data-settings-pane="agents">
+          <div class="settings-subnav"><button class="active" type="button" data-settings-subcategory="routing">API 分配</button><button type="button" data-settings-subcategory="quality-thresholds">批判阈值</button><button type="button" data-settings-subcategory="character-stage">人物阶段</button></div>
+          <div class="routing-heading"><strong>Agent API 分配</strong><small>请人工为每个 Agent 选择连接；允许重复选择。</small></div>
+          <div class="agent-routing-grid" data-settings-subpane="routing">
+            <label><span>通用对话 Agent</span><select data-agent-binding="chat"></select></label>
+            <label><span>总控 Agent</span><select data-agent-binding="director"></select></label>
+            <label><span>角色 Agent</span><select data-agent-binding="character"></select></label>
+            <label><span>场景 Agent</span><select data-agent-binding="scene"></select></label>
+            <label><span>道具 Agent</span><select data-agent-binding="prop"></select></label>
+            <label><span>批判 Agent（需支持视觉）</span><select data-agent-binding="critic"></select></label>
+          </div>
+          <div class="settings-subpane hidden" data-settings-subpane="quality-thresholds">
+            <div class="routing-heading"><strong>批判模型人工通过分数</strong><small>每项可设置 1–100；修改只影响之后开始的任务，历史评分不会被改写。</small></div>
+            <div class="quality-threshold-grid">
+              <label><span>人物 Agent</span><input id="quality-threshold-character" type="number" min="1" max="100" step="1" /></label>
+              <label><span>场景 Agent</span><input id="quality-threshold-scene" type="number" min="1" max="100" step="1" /></label>
+              <label><span>道具 Agent</span><input id="quality-threshold-prop" type="number" min="1" max="100" step="1" /></label>
+            </div>
+            <small class="configuration-notice">批判模型仍按画面事实给出 0–100 分，人工设置只决定是否通过，不会要求模型迎合阈值。</small>
+          </div>
+          <div class="settings-subpane hidden" data-settings-subpane="character-stage"><label><span>人物第三阶段视图</span><select id="character-stage3-view-mode"><option value="front_side_v1">正面＋侧面（当前，背面暂停）</option><option value="front_side_back_v1">正面＋侧面＋背面（恢复三视图）</option></select></label><small class="configuration-notice" id="character-stage3-view-mode-help">当前只交付正面＋侧面。正面继续复用已批准基准；背面不会生成、审查或计入交付门槛。</small></div>
+        </section>
+
+        <section class="settings-pane" data-settings-pane="templates">
+          <div class="settings-pane-heading"><h3>Agent 提示词模板</h3><p>这里只管理模板；类别隔离和安全约束始终优先。</p></div>
+          <div id="settings-agent-control-host"></div>
+        </section>
+
+        <section class="comfy-settings-section settings-pane" data-settings-pane="comfy">
+          <div class="settings-subnav"><button class="active" type="button" data-settings-subcategory="comfy-connection">连接与参数</button><button type="button" data-settings-subcategory="gpu-nodes">GPU工作节点</button><button type="button" data-settings-subcategory="comfy-workflows">子 Agent 工作流</button></div>
+          <div data-settings-subpane="comfy-connection">
+          <div class="comfy-heading">
+            <div><strong>ComfyUI 图像生成</strong><small>首次连接自动识别模型与参数；角色、场景、道具任务可并发入队。</small></div>
+            <div class="comfy-switches">
+              <label class="switch-row"><input id="comfy-auto-detect" type="checkbox" />自动寻找本机端口</label>
+              <label class="switch-row"><input id="comfy-enabled" type="checkbox" />启用图像生成</label>
+            </div>
+          </div>
+          <div class="comfy-settings-grid">
+            <label class="comfy-url-field"><span>人物 Agent 当前节点地址（快捷编辑）</span><input id="comfy-base-url" type="url" placeholder="http://127.0.0.1:8188" /></label>
+            <label><span>并发任务</span><input id="comfy-concurrency" type="number" min="1" max="8" step="1" /></label>
+            <label><span>超时（分钟）</span><input id="comfy-timeout" type="number" min="1" max="120" step="1" /></label>
+            <label><span>剧本切片并发</span><input id="script-chunk-concurrency" type="number" min="1" max="8" step="1" /></label>
+            <label><span>图片生成方式</span><select id="comfy-generation-mode"><option value="automatic">自动生成并评分</option><option value="manual">提示词完成后人工选择</option></select></label>
+            <label class="comfy-key-field"><span>ComfyUI API Key（本地服务通常留空）</span><input id="comfy-api-key" type="password" autocomplete="off" /></label>
+          </div>
+          <div class="comfy-actions">
+            <label class="api-clear-key"><input id="comfy-clear-key" type="checkbox" />清除已保存 Key</label>
+            <span class="comfy-status" id="comfy-status"></span>
+            <button class="secondary-button compact" id="discover-comfy" type="button">识别模型与参数</button>
+          </div>
+          <div class="comfy-inventory hidden" id="comfy-inventory"></div>
+          </div>
+          <div class="settings-subpane hidden" data-settings-subpane="gpu-nodes">
+            <div class="gpu-node-heading">
+              <div><strong>本地、局域网与云端GPU节点</strong><p>每个子 Agent 人工选择一个节点；未明确授权的云端节点不会接收剧本资产。</p></div>
+              <button class="secondary-button compact" id="add-gpu-node" type="button">+ 添加节点</button>
+            </div>
+            <div class="gpu-agent-routing">
+              <label><span>人物 Agent</span><select data-gpu-agent-binding="character"></select></label>
+              <label><span>场景 Agent</span><select data-gpu-agent-binding="scene"></select></label>
+              <label><span>道具 Agent</span><select data-gpu-agent-binding="prop"></select></label>
+            </div>
+            <div class="gpu-node-list" id="gpu-node-list"></div>
+            <p class="comfy-status" id="gpu-node-status"></p>
+          </div>
+          <div class="settings-subpane hidden" data-settings-subpane="comfy-workflows">
+            <div class="workflow-import-intro"><strong>独立工作流优先级</strong><p>相同本机工作流 → 软件托管副本 → 内置默认。只接受 API 格式 JSON，不安装节点或模型。</p></div>
+            <div class="workflow-binding-list">
+              <article data-workflow-agent="character"><span class="agent-monogram">角</span><div><strong>角色 Agent 专属工作流</strong><p id="character-workflow-status">未导入，使用内置默认</p></div><button class="secondary-button compact" type="button" data-import-workflow="character">导入 JSON</button></article>
+              <article data-workflow-agent="scene"><span class="agent-monogram">景</span><div><strong>场景 Agent 专属工作流</strong><p id="scene-workflow-status">未导入，使用内置默认</p></div><button class="secondary-button compact" type="button" data-import-workflow="scene">导入 JSON</button></article>
+              <article data-workflow-agent="prop"><span class="agent-monogram">物</span><div><strong>道具 Agent 专属工作流</strong><p id="prop-workflow-status">未导入，使用内置默认</p></div><button class="secondary-button compact" type="button" data-import-workflow="prop">导入 JSON</button></article>
+            </div>
+            <p class="comfy-status" id="workflow-import-status"></p>
+          </div>
+        </section>
+
+        <section class="settings-pane" data-settings-pane="memory">
+          <div class="settings-pane-heading"><h3>项目记忆与上下文</h3><p>长期项目记忆和当前任务的分层上下文在这里管理。</p></div>
+          <div class="context-policy-card"><strong>上下文分层规则</strong><p>系统策略 → 项目/剧本 → 当前运行 → 对话窗口 → 检索摘要 → 决策账本。三个专业 Agent 只共享风格哈希，各自只接收本类别事实。</p></div>
+          <div id="settings-memory-host"></div>
+        </section>
+
+        <section class="settings-pane" data-settings-pane="operations">
+          <div class="settings-pane-heading"><h3>运行与诊断</h3><p>查看本地服务、存储、制作任务和错误摘要；诊断文件不会包含 API Key。</p></div>
+          <div class="operations-actions">
+            <button class="secondary-button compact" id="refresh-system-health" type="button">刷新健康状态</button>
+            <button class="secondary-button compact" id="create-maintenance-backup" type="button">创建维护备份</button>
+            <button class="secondary-button compact" id="export-diagnostic" type="button">导出脱敏诊断</button>
+          </div>
+          <p class="configuration-notice" id="maintenance-backup-status">维护备份只保存加密设置、项目记忆和加密对话，不复制图片、剧本附件、日志或缓存；最多保留 5 份。</p>
+          <div class="system-health-grid" id="system-health-summary"><p>打开本页后点击刷新。</p></div>
+          <div class="routing-heading"><strong>最近制作任务</strong><small>中断的剧本分析可以从安全阶段重新开始；图片生成不会自动重复提交。</small></div>
+          <div class="diagnostic-filters">
+            <select id="task-status-filter" aria-label="任务状态筛选">
+              <option value="all">全部状态</option>
+              <option value="running">运行中</option>
+              <option value="interrupted">已中断</option>
+              <option value="failed">失败</option>
+              <option value="completed">已完成</option>
+              <option value="cancelled">已取消</option>
+            </select>
+            <select id="task-type-filter" aria-label="任务类型筛选">
+              <option value="all">全部类型</option>
+              <option value="analysis">剧本分析</option>
+              <option value="generation">图片生成</option>
+            </select>
+            <input id="diagnostic-search" type="search" placeholder="搜索剧本、运行编号或错误事件" />
+          </div>
+          <div class="task-list" id="task-list"></div>
+          <div class="routing-heading diagnostic-error-heading"><strong>最近错误事件</strong><small>只显示脱敏后的事件名和时间。</small></div>
+          <div class="diagnostic-error-list" id="diagnostic-error-list"></div>
+          <p class="comfy-status" id="diagnostic-status"></p>
+        </section>
+
+        <section class="workspace-settings-section settings-pane" data-settings-pane="testing">
+          <div class="routing-heading"><strong>独立测试</strong><small>测试入口已与正式制作分开，所有测试数据只保留 72 小时。</small></div>
+          <div class="workspace-settings-grid"><label><span>测试剧本入口</span><input id="test-screenplays-path" type="text" readonly /></label><label><span>测试运行数据</span><input id="test-runs-path" type="text" readonly /></label></div>
+          <small class="configuration-notice">测试文本、Agent 数据、ComfyUI 工作流、图片、批判结果和错误统计保留 72 小时；正式记忆不会读取测试数据。</small>
+        </section>
+
+        <section class="workspace-settings-section settings-pane" data-settings-pane="storage">
+          <div class="routing-heading"><strong>软件工作目录</strong><small>正式数据与测试数据均保存在软件目录下；测试运行与正式长期记忆完全隔离。</small></div>
+          <div class="workspace-settings-grid">
+            <label><span>统一工作目录</span><input id="workspace-root" type="text" readonly /></label>
+            <label><span>正式项目文件</span><input id="project-files-path" type="text" readonly /></label>
+            <label><span>工作流托管目录</span><input id="workflow-files-path" type="text" readonly /></label>
+            <label><span>上下文目录</span><input id="context-files-path" type="text" readonly /></label>
+            <label><span>加密对话目录</span><input id="conversation-files-path" type="text" readonly /></label>
+            <label><span>脱敏诊断目录</span><input id="diagnostic-files-path" type="text" readonly /></label>
+          </div>
+          <small class="configuration-notice">API Key 继续使用系统安全存储加密；工作流导入拒绝脚本执行、下载和安装类节点。</small>
+        </section>
+
+        <p class="connection-status" id="connection-status"></p>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <div class="dialog-actions"><span class="dialog-action-spacer"></span><button class="secondary-button" id="cancel-settings" type="button">取消</button><button class="primary-button" type="submit">保存设置</button></div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>

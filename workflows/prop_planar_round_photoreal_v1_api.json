@@ -1,0 +1,279 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Realistic_Vision_V6.0_NV_B1_fp16.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "nsfw, person, people, woman, man, face, body, skin, hand, wrist, wall clock, watch dial, clock dial, dial ring, bezel ring, inner concentric ring, hands, numerals, hour markers, tick marks, gemstone, jewel, two-tone material, chrome part, silver part, red mark, colored mark, black outline, dark contour line, ink outline, line art, vector art, cartoon, anime, illustration, drawing, posterized, uniform noise, grain field, stippling, plastic, flat shading, flat lighting, hard shadow, mirror polish, perspective view, top-down, multiple objects, text, logo, watermark, blurry"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_front_base_v4.png"
+    }
+  },
+  "11": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "10",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "12": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(RAW semi-photorealistic product photograph:1.6), (real PBR aged brass material:1.5), (soft broad studio highlight on metal:1.35), one small closed-lid antique brass pocket watch, single aged brass case crown connector and hanging bow, physically neutral restrained edge reflections on warm brass, not a separate silver material, clearly visible deep ribbing on the wide winding crown, fine directional brushed metal texture, subtle warm oxidation variation and continuous low-contrast edge wear, uniform warm gray seamless background, soft diffuse product lighting, complete centered object with generous margin, strict dead-on front orthographic view, plain uninterrupted closed front lid, one dark recessed diagonal scratch from upper right to lower left, no raised rod, no inner ring"
+    }
+  },
+  "13": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "12",
+        0
+      ],
+      "negative": [
+        "2",
+        0
+      ],
+      "latent_image": [
+        "11",
+        0
+      ],
+      "seed": 2026071831,
+      "steps": 18,
+      "cfg": 5.4,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.31
+    }
+  },
+  "14": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "13",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "15": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "14",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_photoreal_v1_front"
+    }
+  },
+  "20": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_side_base_v4.png"
+    }
+  },
+  "21": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "20",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "22": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(RAW semi-photorealistic product photograph:1.6), (real PBR aged brass material:1.5), (soft broad studio highlight on metal:1.35), one small closed-lid antique brass pocket watch, single aged brass case crown connector and hanging bow, physically neutral restrained edge reflections on warm brass, not a separate silver material, clearly visible deep ribbing on the wide winding crown, fine directional brushed metal texture, subtle warm oxidation variation and continuous low-contrast edge wear, uniform warm gray seamless background, soft diffuse product lighting, complete centered object with generous margin, strict 90-degree left side orthographic view, thin closed case edge with believable five-millimeter thickness, crown ribbing clearly visible, no front face visible"
+    }
+  },
+  "23": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "22",
+        0
+      ],
+      "negative": [
+        "2",
+        0
+      ],
+      "latent_image": [
+        "21",
+        0
+      ],
+      "seed": 2026071831,
+      "steps": 18,
+      "cfg": 5.4,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.31
+    }
+  },
+  "24": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "23",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "25": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "24",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_photoreal_v1_side"
+    }
+  },
+  "30": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_back_base_v4.png"
+    }
+  },
+  "31": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "30",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "32": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(RAW semi-photorealistic product photograph:1.6), (real PBR aged brass material:1.5), (soft broad studio highlight on metal:1.35), one small closed-lid antique brass pocket watch, single aged brass case crown connector and hanging bow, physically neutral restrained edge reflections on warm brass, not a separate silver material, clearly visible deep ribbing on the wide winding crown, fine directional brushed metal texture, subtle warm oxidation variation and continuous low-contrast edge wear, uniform warm gray seamless background, soft diffuse product lighting, complete centered object with generous margin, strict 180-degree back orthographic view, plain uninterrupted solid rear caseback, no scratch, no mark, no inner ring, no dial"
+    }
+  },
+  "33": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "32",
+        0
+      ],
+      "negative": [
+        "2",
+        0
+      ],
+      "latent_image": [
+        "31",
+        0
+      ],
+      "seed": 2026071831,
+      "steps": 18,
+      "cfg": 5.4,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.31
+    }
+  },
+  "34": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "33",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "35": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "34",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_photoreal_v1_back"
+    }
+  }
+}

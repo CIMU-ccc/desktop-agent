@@ -1,0 +1,183 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Deliberate_v2.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(fully furnished open-plan memory restoration office:1.45), (many orderly rows of computer workstations and abstract data monitors:1.5), (glass server racks across the rear wall:1.45), (regular restrained blue status lights:1.3), visible entrance and service corridor, foreground circulation aisle, wide 16:9 cinematic establishing shot, 26mm lens, deep focus, near-future China, credible enterprise public-service interior, realistic glass metal wall and office materials, low-saturation gray-blue and warm-gray palette, soft daylight, clear foreground middle ground background, photorealistic film still"
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(people:1.6), (person:1.6), (human figure:1.6), (silhouette:1.5), (face:1.5), human reflection, portrait, close-up, crowd, staff, customer, mannequin, cyberpunk neon, saturated magenta, saturated cyan, fantasy spaceship, nightclub, arcade, illegible text, readable text, Chinese characters, letters, numbers, logo, brand, watermark, signature, split screen, collage, multiple panels, fisheye, dutch angle, shallow depth of field, cropped room, lowres, blurry, noisy, oversharpened, plastic materials, warped architecture, duplicated furniture"
+    }
+  },
+  "4": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 768,
+      "height": 432,
+      "batch_size": 1
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "4",
+        0
+      ],
+      "seed": 18427563,
+      "steps": 30,
+      "cfg": 6.2,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1
+    }
+  },
+  "6": {
+    "class_type": "LatentUpscale",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "upscale_method": "nearest-exact",
+      "width": 1152,
+      "height": 648,
+      "crop": "disabled"
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "12",
+        0
+      ],
+      "positive": [
+        "13",
+        0
+      ],
+      "negative": [
+        "14",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 18427563,
+      "steps": 30,
+      "cfg": 6.2,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.45
+    }
+  },
+  "8": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "12",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/SceneCalibration/SC05_v3_final"
+    }
+  },
+  "10": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "11": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "10",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/SceneCalibration/SC05_v3_draft"
+    }
+  },
+  "12": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Realistic_Vision_V6.0_NV_B1_fp16.safetensors"
+    }
+  },
+  "13": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "12",
+        1
+      ],
+      "text": "(RAW photorealistic architectural interior photograph:1.45), (fully furnished near-future memory restoration office:1.35), orderly computer workstations with abstract dark data monitors, glass server racks on rear wall, blue-only status lights, all desks contained inside frame with clear floor margins, camera at room entrance, wide distant 26mm establishing shot, deep focus, real glass metal wood and painted wall textures, subtle wear, low-saturation gray-blue and warm-gray palette, directional soft daylight, cinematic live-action production still, no people"
+    }
+  },
+  "14": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "12",
+        1
+      ],
+      "text": "(people:1.6), (person:1.6), (human figure:1.6), (silhouette:1.5), (face:1.5), human reflection, portrait, close-up, crowd, staff, customer, mannequin, cyberpunk neon, saturated magenta, saturated cyan, fantasy spaceship, nightclub, arcade, illegible text, readable text, Chinese characters, letters, numbers, logo, brand, watermark, signature, split screen, collage, multiple panels, fisheye, dutch angle, shallow depth of field, cropped room, lowres, blurry, noisy, oversharpened, plastic materials, warped architecture, duplicated furniture, cgi, 3d render, illustration, concept art, game engine, cartoon, anime, cel shading, plastic surfaces, green lights, cropped desk, cropped monitor, object touching frame"
+    }
+  }
+}

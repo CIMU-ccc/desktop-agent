@@ -1,0 +1,95 @@
+{
+  "3": {
+    "class_type": "KSampler",
+    "inputs": {
+      "cfg": 7,
+      "denoise": 1,
+      "latent_image": ["5", 0],
+      "model": ["10", 0],
+      "negative": ["7", 0],
+      "positive": ["6", 0],
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "seed": 12346,
+      "steps": 30
+    }
+  },
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Realistic_Vision_V6.0_NV_B1_fp16.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "batch_size": 1,
+      "height": 768,
+      "width": 512
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["4", 1],
+      "text": "three-quarter view full body character portrait of an adult male, same person as reference image, body turned 45 degrees right, wearing black blazer over white t-shirt and blue jeans, looking slightly off camera, soft studio lighting, high detail realistic skin texture, sharp focus, 8K"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["4", 1],
+      "text": "nsfw, nude, naked, topless, exposed, underwear, lingerie, erotic, sexual, bikini, low quality, blurry, deformed, extra limbs, bad anatomy, watermark, text, logo, cartoon, anime, illustration, 3D render, doll, mannequin, wax figure, plastic skin"
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": ["3", 0],
+      "vae": ["4", 2]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "HermesAgent/char_3quarter_02",
+      "images": ["8", 0]
+    }
+  },
+  "10": {
+    "class_type": "IPAdapterAdvanced",
+    "inputs": {
+      "add_noise": true,
+      "cfg_intensity": 1,
+      "clip_vision": ["12", 0],
+      "combine_embeds": "average",
+      "embeds_scaling": "V only",
+      "end_at": 1,
+      "image": ["11", 0],
+      "ipadapter": ["14", 0],
+      "model": ["4", 0],
+      "noise_type": "masked",
+      "start_at": 0,
+      "weight": 1,
+      "weight_type": "linear"
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "character_face_crop.png"
+    }
+  },
+  "12": {
+    "class_type": "CLIPVisionLoader",
+    "inputs": {
+      "clip_name": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors"
+    }
+  },
+  "14": {
+    "class_type": "IPAdapterModelLoader",
+    "inputs": {
+      "ipadapter_file": "ip-adapter_sd15.safetensors"
+    }
+  }
+}

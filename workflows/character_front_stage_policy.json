@@ -1,0 +1,66 @@
+{
+  "owner": "character",
+  "stage": "front_full_body",
+  "version": 1,
+  "identityMaster": "E:/ComfyUI/input/character_identity_approved_v1.png",
+  "stage2Approval": {
+    "status": "approved",
+    "score": 85,
+    "metrics": {
+      "identity_preservation": 87,
+      "full_body_framing": 90,
+      "anatomy_quality": 85,
+      "transparent_background_quality": 91
+    },
+    "png": "E:/ComfyUI/input/character_front_full_body_approved_v1.png",
+    "psd": "E:/ComfyUI/output/DesktopAgent/Photoshop/character_front_body_stage2_final.psd",
+    "criticReport": "E:/练手agent/logs/character-stage2-final-review.json"
+  },
+  "nextStage": {
+    "id": "character.side_back_turnaround",
+    "status": "pending",
+    "objective": "独立生成侧面与背面透明全身资产，并与批准正面保持身份、体型、服装和写实风格一致",
+    "plan": "E:/练手agent/workflows/character_stage3_side_back_plan.json"
+  },
+  "pipeline": [
+    {
+      "order": 1,
+      "tool": "comfyui",
+      "operation": "generate_front_body",
+      "mayModifyFace": false
+    },
+    {
+      "order": 2,
+      "tool": "comfyui",
+      "operation": "local_face_fusion_from_approved_identity",
+      "mayModifyFace": true,
+      "requiredGate": "face_reproduction"
+    },
+    {
+      "order": 3,
+      "tool": "critic",
+      "operation": "review_identity_anatomy_and_framing",
+      "threshold": 85
+    },
+    {
+      "order": 4,
+      "tool": "photoshop",
+      "operation": "remove_background_and_export_rgba",
+      "mayModifyFace": false,
+      "mayModifyBody": false,
+      "allowedOutputs": ["psd", "png"]
+    },
+    {
+      "order": 5,
+      "tool": "critic",
+      "operation": "review_transparent_edges",
+      "threshold": 85
+    }
+  ],
+  "forbidden": [
+    "photoshop_face_repaste",
+    "photoshop_face_swap",
+    "photoshop_identity_edit",
+    "overwrite_approved_identity_master"
+  ]
+}

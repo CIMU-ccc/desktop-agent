@@ -1,0 +1,789 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Realistic_Vision_V6.0_NV_B1_fp16.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(anime:1.5), (cartoon:1.5), (2d illustration:1.5), (cel shading:1.5), digital painting, concept art, game asset, 3d render, cgi, octane render, unreal engine, plastic toy, low poly, flat shading, posterized, outline, ink drawing, graphic edges, over-smoothed metal, perfect synthetic gradients, people, person, face, body, hands, wall clock, watch dial, clock hand, sunburst, radial lines, numerals, hour markers, text, logo, watermark, multiple objects, dramatic perspective, hard graphic shadow, body ribbing, corrugated case, wavy case edge, decorative side grooves, new parts, changed silhouette, cracked wall, wallpaper texture, concrete wall, stained background, radial brushed lines, sunburst pattern"
+    }
+  },
+  "3": {
+    "class_type": "ControlNetLoader",
+    "inputs": {
+      "control_net_name": "control_v11p_sd15_canny_fp16.safetensors"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_front_base_v6.png"
+    }
+  },
+  "11": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "10",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "12": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_front_canny_v6.png"
+    }
+  },
+  "13": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(uncropped DSLR product photograph of a real physical antique object:1.8), (authentic camera-captured aged brass surface:1.65), (subtle sensor grain, lens response and natural metal micro-reflections:1.45), one complete closed-lid antique brass pocket-watch case, separate ribbed winding crown, short connector and simple hanging bow, plain closed front and back lids, no dial and no marks on the lid, irregular brown oxidation and naturally abraded rim, clean uniform warm gray seamless studio sweep with no wall texture or stains, large diffuse softbox photographed with a 50mm lens at f8 and ISO 100, soft physical contact shadow, restrained contrast, realistic exposure, real studio product photography, not a render, straight-on front-facing product photo with the camera centered and level, round case reads as a real manufactured metal object, front lid is completely plain and uninterrupted"
+    }
+  },
+  "14": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": [
+        "13",
+        0
+      ],
+      "negative": [
+        "2",
+        0
+      ],
+      "control_net": [
+        "3",
+        0
+      ],
+      "image": [
+        "12",
+        0
+      ],
+      "strength": 0.42,
+      "start_percent": 0,
+      "end_percent": 0.38,
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "15": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "14",
+        0
+      ],
+      "negative": [
+        "14",
+        1
+      ],
+      "latent_image": [
+        "11",
+        0
+      ],
+      "seed": 2026071831,
+      "steps": 26,
+      "cfg": 4.6,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.31
+    }
+  },
+  "16": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "15",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "17": {
+    "class_type": "LoadImageMask",
+    "inputs": {
+      "image": "prop_planar_round_front_material_mask_v6.png",
+      "channel": "red"
+    }
+  },
+  "18": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "17",
+        0
+      ],
+      "left": 5,
+      "top": 5,
+      "right": 5,
+      "bottom": 5
+    }
+  },
+  "19": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "16",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "20": {
+    "class_type": "SetLatentNoiseMask",
+    "inputs": {
+      "samples": [
+        "19",
+        0
+      ],
+      "mask": [
+        "18",
+        0
+      ]
+    }
+  },
+  "21": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(uncropped DSLR product photograph of a real physical antique object:1.8), (authentic camera-captured aged brass surface:1.65), (subtle sensor grain, lens response and natural metal micro-reflections:1.45), one complete closed-lid antique brass pocket-watch case, separate ribbed winding crown, short connector and simple hanging bow, plain closed front and back lids, no dial and no marks on the lid, irregular brown oxidation and naturally abraded rim, clean uniform warm gray seamless studio sweep with no wall texture or stains, large diffuse softbox photographed with a 50mm lens at f8 and ISO 100, soft physical contact shadow, restrained contrast, realistic exposure, real studio product photography, not a render, macro product-photography material pass on the front lid only, preserve the exact circular silhouette and all top hardware, natural irregular patina, fine random micro-scratches that do not form lines or rays, plain lid with no dial, no pointer, no radial pattern and no directional sunburst brushing"
+    }
+  },
+  "22": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "21",
+        0
+      ],
+      "negative": [
+        "2",
+        0
+      ],
+      "latent_image": [
+        "20",
+        0
+      ],
+      "seed": 2026071832,
+      "steps": 24,
+      "cfg": 4.4,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.27
+    }
+  },
+  "23": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "22",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "24": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "16",
+        0
+      ],
+      "source": [
+        "23",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "18",
+        0
+      ]
+    }
+  },
+  "25": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "24",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/photoreal_inpaint_v3_final_front"
+    }
+  },
+  "26": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "16",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/photoreal_inpaint_v3_geometry_front"
+    }
+  },
+  "50": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_side_base_v6.png"
+    }
+  },
+  "51": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "50",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "52": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_side_canny_v6.png"
+    }
+  },
+  "53": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(uncropped DSLR product photograph of a real physical antique object:1.8), (authentic camera-captured aged brass surface:1.65), (subtle sensor grain, lens response and natural metal micro-reflections:1.45), one complete closed-lid antique brass pocket-watch case, separate ribbed winding crown, short connector and simple hanging bow, plain closed front and back lids, no dial and no marks on the lid, irregular brown oxidation and naturally abraded rim, clean uniform warm gray seamless studio sweep with no wall texture or stains, large diffuse softbox photographed with a 50mm lens at f8 and ISO 100, soft physical contact shadow, restrained contrast, realistic exposure, real studio product photography, not a render, strict left profile photograph of the same upright round case, profile height equals the front case diameter while width is only the narrow physical case thickness, one clean straight narrow case edge with smooth end curves, ribbing exists only on the small winding crown at the top, no front face visible"
+    }
+  },
+  "54": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": [
+        "53",
+        0
+      ],
+      "negative": [
+        "2",
+        0
+      ],
+      "control_net": [
+        "3",
+        0
+      ],
+      "image": [
+        "52",
+        0
+      ],
+      "strength": 0.38,
+      "start_percent": 0,
+      "end_percent": 0.34,
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "55": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "54",
+        0
+      ],
+      "negative": [
+        "54",
+        1
+      ],
+      "latent_image": [
+        "51",
+        0
+      ],
+      "seed": 2026071831,
+      "steps": 26,
+      "cfg": 4.6,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.31
+    }
+  },
+  "56": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "55",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "57": {
+    "class_type": "LoadImageMask",
+    "inputs": {
+      "image": "prop_planar_round_side_material_mask_v6.png",
+      "channel": "red"
+    }
+  },
+  "58": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "57",
+        0
+      ],
+      "left": 5,
+      "top": 5,
+      "right": 5,
+      "bottom": 5
+    }
+  },
+  "59": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "56",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "60": {
+    "class_type": "SetLatentNoiseMask",
+    "inputs": {
+      "samples": [
+        "59",
+        0
+      ],
+      "mask": [
+        "58",
+        0
+      ]
+    }
+  },
+  "61": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(uncropped DSLR product photograph of a real physical antique object:1.8), (authentic camera-captured aged brass surface:1.65), (subtle sensor grain, lens response and natural metal micro-reflections:1.45), one complete closed-lid antique brass pocket-watch case, separate ribbed winding crown, short connector and simple hanging bow, plain closed front and back lids, no dial and no marks on the lid, irregular brown oxidation and naturally abraded rim, clean uniform warm gray seamless studio sweep with no wall texture or stains, large diffuse softbox photographed with a 50mm lens at f8 and ISO 100, soft physical contact shadow, restrained contrast, realistic exposure, real studio product photography, not a render, macro product-photography material pass on the narrow case edge only, preserve the exact tall narrow profile and top hardware, smooth continuous edge with subtle physical brass grain, no grooves, ribs or waves on the body"
+    }
+  },
+  "62": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "61",
+        0
+      ],
+      "negative": [
+        "2",
+        0
+      ],
+      "latent_image": [
+        "60",
+        0
+      ],
+      "seed": 2026071832,
+      "steps": 24,
+      "cfg": 4.4,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.27
+    }
+  },
+  "63": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "62",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "64": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "56",
+        0
+      ],
+      "source": [
+        "63",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "58",
+        0
+      ]
+    }
+  },
+  "65": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "64",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/photoreal_inpaint_v3_final_side"
+    }
+  },
+  "66": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "56",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/photoreal_inpaint_v3_geometry_side"
+    }
+  },
+  "90": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_back_base_v6.png"
+    }
+  },
+  "91": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "90",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "92": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_back_canny_v6.png"
+    }
+  },
+  "93": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(uncropped DSLR product photograph of a real physical antique object:1.8), (authentic camera-captured aged brass surface:1.65), (subtle sensor grain, lens response and natural metal micro-reflections:1.45), one complete closed-lid antique brass pocket-watch case, separate ribbed winding crown, short connector and simple hanging bow, plain closed front and back lids, no dial and no marks on the lid, irregular brown oxidation and naturally abraded rim, clean uniform warm gray seamless studio sweep with no wall texture or stains, large diffuse softbox photographed with a 50mm lens at f8 and ISO 100, soft physical contact shadow, restrained contrast, realistic exposure, real studio product photography, not a render, strict rear-facing back product photo with the camera centered and level, plain uninterrupted solid rear caseback with no dial, no mark and no inner ring"
+    }
+  },
+  "94": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": [
+        "93",
+        0
+      ],
+      "negative": [
+        "2",
+        0
+      ],
+      "control_net": [
+        "3",
+        0
+      ],
+      "image": [
+        "92",
+        0
+      ],
+      "strength": 0.42,
+      "start_percent": 0,
+      "end_percent": 0.38,
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "95": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "94",
+        0
+      ],
+      "negative": [
+        "94",
+        1
+      ],
+      "latent_image": [
+        "91",
+        0
+      ],
+      "seed": 2026071831,
+      "steps": 26,
+      "cfg": 4.6,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.31
+    }
+  },
+  "96": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "95",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "97": {
+    "class_type": "LoadImageMask",
+    "inputs": {
+      "image": "prop_planar_round_back_material_mask_v6.png",
+      "channel": "red"
+    }
+  },
+  "98": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "97",
+        0
+      ],
+      "left": 5,
+      "top": 5,
+      "right": 5,
+      "bottom": 5
+    }
+  },
+  "99": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "96",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "100": {
+    "class_type": "SetLatentNoiseMask",
+    "inputs": {
+      "samples": [
+        "99",
+        0
+      ],
+      "mask": [
+        "98",
+        0
+      ]
+    }
+  },
+  "101": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(uncropped DSLR product photograph of a real physical antique object:1.8), (authentic camera-captured aged brass surface:1.65), (subtle sensor grain, lens response and natural metal micro-reflections:1.45), one complete closed-lid antique brass pocket-watch case, separate ribbed winding crown, short connector and simple hanging bow, plain closed front and back lids, no dial and no marks on the lid, irregular brown oxidation and naturally abraded rim, clean uniform warm gray seamless studio sweep with no wall texture or stains, large diffuse softbox photographed with a 50mm lens at f8 and ISO 100, soft physical contact shadow, restrained contrast, realistic exposure, real studio product photography, not a render, macro product-photography material pass on the rear caseback only, preserve the exact round silhouette and top hardware, plain uninterrupted rear lid with subtle natural aged brass variation, no marks, no dial, no ring, no radial pattern and no directional sunburst brushing"
+    }
+  },
+  "102": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "101",
+        0
+      ],
+      "negative": [
+        "2",
+        0
+      ],
+      "latent_image": [
+        "100",
+        0
+      ],
+      "seed": 2026071832,
+      "steps": 24,
+      "cfg": 4.4,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.27
+    }
+  },
+  "103": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "102",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "104": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "96",
+        0
+      ],
+      "source": [
+        "103",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "98",
+        0
+      ]
+    }
+  },
+  "105": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "104",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/photoreal_inpaint_v3_final_back"
+    }
+  },
+  "106": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "96",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/photoreal_inpaint_v3_geometry_back"
+    }
+  }
+}

@@ -1,0 +1,687 @@
+{
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Realistic_Vision_V6.0_NV_B1_fp16.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "DesktopAgent/side_head_calibration/approved_side_true_cutout_f367cd9cd09d895a.png"
+    }
+  },
+  "6": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "DesktopAgent/side_hair_repair_live/approved_front_31523735c8255f91.png"
+    }
+  },
+  "7": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "image": [
+        "6",
+        0
+      ],
+      "width": 256,
+      "height": 256,
+      "x": 258,
+      "y": 70
+    }
+  },
+  "8": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "7",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 512,
+      "height": 512,
+      "crop": "disabled"
+    }
+  },
+  "9": {
+    "class_type": "PrepImageForClipVision",
+    "inputs": {
+      "image": [
+        "8",
+        0
+      ],
+      "interpolation": "LANCZOS",
+      "crop_position": "center",
+      "sharpening": 0
+    }
+  },
+  "10": {
+    "class_type": "CLIPVisionLoader",
+    "inputs": {
+      "clip_name": "CLIP-ViT-H.safetensors"
+    }
+  },
+  "11": {
+    "class_type": "IPAdapterModelLoader",
+    "inputs": {
+      "ipadapter_file": "ip-adapter-plus_sd15.safetensors"
+    }
+  },
+  "12": {
+    "class_type": "LoadImageMask",
+    "inputs": {
+      "image": "DesktopAgent/side_hair_repair_live/approved_hair_mask_f8ede7ae3dd155e2.png",
+      "channel": "red"
+    }
+  },
+  "13": {
+    "class_type": "CropMask",
+    "inputs": {
+      "mask": [
+        "12",
+        0
+      ],
+      "x": 224,
+      "y": 48,
+      "width": 256,
+      "height": 256
+    }
+  },
+  "14": {
+    "class_type": "MaskToImage",
+    "inputs": {
+      "mask": [
+        "13",
+        0
+      ]
+    }
+  },
+  "15": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "14",
+        0
+      ],
+      "upscale_method": "nearest-exact",
+      "width": 512,
+      "height": 512,
+      "crop": "disabled"
+    }
+  },
+  "16": {
+    "class_type": "ImageToMask",
+    "inputs": {
+      "image": [
+        "15",
+        0
+      ],
+      "channel": "red"
+    }
+  },
+  "17": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "image": [
+        "5",
+        0
+      ],
+      "width": 256,
+      "height": 256,
+      "x": 224,
+      "y": 48
+    }
+  },
+  "18": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "17",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 512,
+      "height": 512,
+      "crop": "disabled"
+    }
+  },
+  "19": {
+    "class_type": "IPAdapterAdvanced",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "ipadapter": [
+        "11",
+        0
+      ],
+      "image": [
+        "9",
+        0
+      ],
+      "clip_vision": [
+        "10",
+        0
+      ],
+      "weight": 0.55,
+      "weight_type": "style transfer precise",
+      "combine_embeds": "average",
+      "start_at": 0,
+      "end_at": 0.72,
+      "embeds_scaling": "V only",
+      "attn_mask": [
+        "16",
+        0
+      ]
+    }
+  },
+  "20": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "text": "the exact same adult Chinese man in strict right 90-degree side profile, the exact same short black hairstyle from the approved front reference, messy layered crown with moderate natural volume, irregular short separated hair clumps and broken crown silhouette, crown follows the skull but remains visibly tousled, photorealistic individual black strands, preserve the exact face ear headset neck and collar"
+    }
+  },
+  "21": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "text": "the exact same adult Chinese man in strict right 90-degree side profile, short messy layered black hair matching the approved front reference, three or more clearly visible natural fringe locks falling forward and downward over the upper forehead, side bangs point toward the nose rather than backward, fine separated wispy black strands, photorealistic, preserve the exact face eyebrow eye ear headset neck and collar"
+    }
+  },
+  "22": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "text": "slicked back hair, combed back fringe, missing bangs, exposed full forehead, smooth helmet hair, flat crown, bouffant, oversized puffy hair, vertical spikes, bowl cut, long hair, changed face, changed eyebrow, changed eye, changed ear, changed headset, changed neck, changed collar, anime, painting, blur, patch edge, duplicate head, text"
+    }
+  },
+  "23": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "18",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ]
+    }
+  },
+  "24": {
+    "class_type": "GrowMask",
+    "inputs": {
+      "mask": [
+        "16",
+        0
+      ],
+      "expand": 20,
+      "tapered_corners": true
+    }
+  },
+  "30": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0,
+      "width": 512,
+      "height": 512
+    }
+  },
+  "31": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 1,
+      "width": 380,
+      "height": 245
+    }
+  },
+  "32": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "30",
+        0
+      ],
+      "source": [
+        "31",
+        0
+      ],
+      "x": 48,
+      "y": 8,
+      "operation": "add"
+    }
+  },
+  "33": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "32",
+        0
+      ],
+      "left": 18,
+      "top": 8,
+      "right": 18,
+      "bottom": 24
+    }
+  },
+  "34": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "65",
+        0
+      ],
+      "source": [
+        "33",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "operation": "multiply"
+    }
+  },
+  "35": {
+    "class_type": "SetLatentNoiseMask",
+    "inputs": {
+      "samples": [
+        "23",
+        0
+      ],
+      "mask": [
+        "34",
+        0
+      ]
+    }
+  },
+  "36": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "19",
+        0
+      ],
+      "positive": [
+        "20",
+        0
+      ],
+      "negative": [
+        "22",
+        0
+      ],
+      "latent_image": [
+        "35",
+        0
+      ],
+      "seed": 81788929,
+      "steps": 32,
+      "cfg": 4.1,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.44
+    }
+  },
+  "37": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "36",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ]
+    }
+  },
+  "40": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0,
+      "width": 512,
+      "height": 512
+    }
+  },
+  "41": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 1,
+      "width": 235,
+      "height": 235
+    }
+  },
+  "42": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "40",
+        0
+      ],
+      "source": [
+        "41",
+        0
+      ],
+      "x": 42,
+      "y": 105,
+      "operation": "add"
+    }
+  },
+  "43": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "42",
+        0
+      ],
+      "left": 16,
+      "top": 20,
+      "right": 26,
+      "bottom": 24
+    }
+  },
+  "44": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "65",
+        0
+      ],
+      "source": [
+        "43",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "operation": "multiply"
+    }
+  },
+  "45": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "37",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ]
+    }
+  },
+  "46": {
+    "class_type": "SetLatentNoiseMask",
+    "inputs": {
+      "samples": [
+        "45",
+        0
+      ],
+      "mask": [
+        "44",
+        0
+      ]
+    }
+  },
+  "47": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "19",
+        0
+      ],
+      "positive": [
+        "21",
+        0
+      ],
+      "negative": [
+        "22",
+        0
+      ],
+      "latent_image": [
+        "46",
+        0
+      ],
+      "seed": 81799389,
+      "steps": 32,
+      "cfg": 4.3,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.52
+    }
+  },
+  "48": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "47",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ]
+    }
+  },
+  "49": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "48",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 256,
+      "height": 256,
+      "crop": "disabled"
+    }
+  },
+  "50": {
+    "class_type": "MaskToImage",
+    "inputs": {
+      "mask": [
+        "65",
+        0
+      ]
+    }
+  },
+  "51": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "50",
+        0
+      ],
+      "upscale_method": "nearest-exact",
+      "width": 256,
+      "height": 256,
+      "crop": "disabled"
+    }
+  },
+  "52": {
+    "class_type": "ImageToMask",
+    "inputs": {
+      "image": [
+        "51",
+        0
+      ],
+      "channel": "red"
+    }
+  },
+  "53": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "5",
+        0
+      ],
+      "source": [
+        "49",
+        0
+      ],
+      "x": 224,
+      "y": 48,
+      "resize_source": false,
+      "mask": [
+        "52",
+        0
+      ]
+    }
+  },
+  "54": {
+    "class_type": "JoinImageWithAlpha",
+    "inputs": {
+      "image": [
+        "53",
+        0
+      ],
+      "alpha": [
+        "59",
+        0
+      ]
+    }
+  },
+  "55": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_side_head_split_calibration_v3",
+      "images": [
+        "54",
+        0
+      ]
+    }
+  },
+  "56": {
+    "class_type": "MaskToImage",
+    "inputs": {
+      "mask": [
+        "64",
+        0
+      ]
+    }
+  },
+  "57": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "56",
+        0
+      ],
+      "upscale_method": "nearest-exact",
+      "width": 256,
+      "height": 256,
+      "crop": "disabled"
+    }
+  },
+  "58": {
+    "class_type": "ImageToMask",
+    "inputs": {
+      "image": [
+        "57",
+        0
+      ],
+      "channel": "red"
+    }
+  },
+  "59": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "5",
+        1
+      ],
+      "source": [
+        "58",
+        0
+      ],
+      "x": 224,
+      "y": 48,
+      "operation": "subtract"
+    }
+  },
+  "60": {
+    "class_type": "CropMask",
+    "inputs": {
+      "mask": [
+        "5",
+        1
+      ],
+      "x": 224,
+      "y": 48,
+      "width": 256,
+      "height": 256
+    }
+  },
+  "61": {
+    "class_type": "MaskToImage",
+    "inputs": {
+      "mask": [
+        "60",
+        0
+      ]
+    }
+  },
+  "62": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "61",
+        0
+      ],
+      "upscale_method": "nearest-exact",
+      "width": 512,
+      "height": 512,
+      "crop": "disabled"
+    }
+  },
+  "63": {
+    "class_type": "ImageToMask",
+    "inputs": {
+      "image": [
+        "62",
+        0
+      ],
+      "channel": "red"
+    }
+  },
+  "64": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "24",
+        0
+      ],
+      "source": [
+        "63",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "operation": "multiply"
+    }
+  },
+  "65": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "16",
+        0
+      ],
+      "source": [
+        "64",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "operation": "add"
+    }
+  }
+}

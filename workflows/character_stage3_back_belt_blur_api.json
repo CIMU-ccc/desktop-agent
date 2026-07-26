@@ -1,0 +1,236 @@
+{
+  "4": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "character_stage3_back_r4c1_base.png"
+    }
+  },
+  "5": {
+    "class_type": "ImageToMask",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ],
+      "channel": "red"
+    }
+  },
+  "6": {
+    "class_type": "ThresholdMask",
+    "inputs": {
+      "mask": [
+        "5",
+        0
+      ],
+      "value": 0.28
+    }
+  },
+  "7": {
+    "class_type": "InvertMask",
+    "inputs": {
+      "mask": [
+        "6",
+        0
+      ]
+    }
+  },
+  "8": {
+    "class_type": "GrowMask",
+    "inputs": {
+      "mask": [
+        "7",
+        0
+      ],
+      "expand": -2,
+      "tapered_corners": true
+    }
+  },
+  "9": {
+    "class_type": "CropMask",
+    "inputs": {
+      "mask": [
+        "8",
+        0
+      ],
+      "x": 145,
+      "y": 324,
+      "width": 225,
+      "height": 62
+    }
+  },
+  "10": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "9",
+        0
+      ],
+      "left": 10,
+      "top": 10,
+      "right": 10,
+      "bottom": 10
+    }
+  },
+  "100": {
+    "class_type": "ImageBlur",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ],
+      "blur_radius": 15,
+      "sigma": 6
+    }
+  },
+  "101": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "image": [
+        "100",
+        0
+      ],
+      "width": 225,
+      "height": 62,
+      "x": 145,
+      "y": 324
+    }
+  },
+  "102": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "4",
+        0
+      ],
+      "source": [
+        "101",
+        0
+      ],
+      "x": 145,
+      "y": 324,
+      "resize_source": false,
+      "mask": [
+        "10",
+        0
+      ]
+    }
+  },
+  "103": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_stage3_back_belt_blur_v1",
+      "images": [
+        "102",
+        0
+      ]
+    }
+  },
+  "110": {
+    "class_type": "ImageBlur",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ],
+      "blur_radius": 23,
+      "sigma": 8
+    }
+  },
+  "111": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "image": [
+        "110",
+        0
+      ],
+      "width": 225,
+      "height": 62,
+      "x": 145,
+      "y": 324
+    }
+  },
+  "112": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "4",
+        0
+      ],
+      "source": [
+        "111",
+        0
+      ],
+      "x": 145,
+      "y": 324,
+      "resize_source": false,
+      "mask": [
+        "10",
+        0
+      ]
+    }
+  },
+  "113": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_stage3_back_belt_blur_v2",
+      "images": [
+        "112",
+        0
+      ]
+    }
+  },
+  "120": {
+    "class_type": "ImageBlur",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ],
+      "blur_radius": 31,
+      "sigma": 10
+    }
+  },
+  "121": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "image": [
+        "120",
+        0
+      ],
+      "width": 225,
+      "height": 62,
+      "x": 145,
+      "y": 324
+    }
+  },
+  "122": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "4",
+        0
+      ],
+      "source": [
+        "121",
+        0
+      ],
+      "x": 145,
+      "y": 324,
+      "resize_source": false,
+      "mask": [
+        "10",
+        0
+      ]
+    }
+  },
+  "123": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_stage3_back_belt_blur_v3",
+      "images": [
+        "122",
+        0
+      ]
+    }
+  }
+}

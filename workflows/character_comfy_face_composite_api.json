@@ -1,0 +1,219 @@
+{
+  "4": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "character_front_body_base.png"
+    }
+  },
+  "5": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "character_identity_approved_v1.png"
+    }
+  },
+  "6": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "image": [
+        "5",
+        0
+      ],
+      "width": 330,
+      "height": 430,
+      "x": 90,
+      "y": 30
+    }
+  },
+  "100": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "6",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 145,
+      "height": 180,
+      "crop": "disabled"
+    }
+  },
+  "101": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 1,
+      "width": 145,
+      "height": 180
+    }
+  },
+  "102": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "101",
+        0
+      ],
+      "left": 18,
+      "top": 18,
+      "right": 18,
+      "bottom": 18
+    }
+  },
+  "103": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "4",
+        0
+      ],
+      "source": [
+        "100",
+        0
+      ],
+      "x": 348,
+      "y": 70,
+      "resize_source": false,
+      "mask": [
+        "102",
+        0
+      ]
+    }
+  },
+  "104": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_comfy_face_composite_candidate1",
+      "images": [
+        "103",
+        0
+      ]
+    }
+  },
+  "110": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "6",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 155,
+      "height": 190,
+      "crop": "disabled"
+    }
+  },
+  "111": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 1,
+      "width": 155,
+      "height": 190
+    }
+  },
+  "112": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "111",
+        0
+      ],
+      "left": 18,
+      "top": 18,
+      "right": 18,
+      "bottom": 18
+    }
+  },
+  "113": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "4",
+        0
+      ],
+      "source": [
+        "110",
+        0
+      ],
+      "x": 343,
+      "y": 65,
+      "resize_source": false,
+      "mask": [
+        "112",
+        0
+      ]
+    }
+  },
+  "114": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_comfy_face_composite_candidate2",
+      "images": [
+        "113",
+        0
+      ]
+    }
+  },
+  "120": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "6",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 165,
+      "height": 200,
+      "crop": "disabled"
+    }
+  },
+  "121": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 1,
+      "width": 165,
+      "height": 200
+    }
+  },
+  "122": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "121",
+        0
+      ],
+      "left": 18,
+      "top": 18,
+      "right": 18,
+      "bottom": 18
+    }
+  },
+  "123": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "4",
+        0
+      ],
+      "source": [
+        "120",
+        0
+      ],
+      "x": 338,
+      "y": 60,
+      "resize_source": false,
+      "mask": [
+        "122",
+        0
+      ]
+    }
+  },
+  "124": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_comfy_face_composite_candidate3",
+      "images": [
+        "123",
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,548 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Deliberate_v2.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "single isolated prop product reference, strict dead-on front orthographic view, camera centered at object mid-height, no perspective distortion, complete silhouette visible, plain warm gray background, single isolated antique brass pocket watch, round case with fixed crown at twelve o clock, short matching brass chain, one distinctive deep diagonal scratch running from upper right to lower left across the closed lid, oxidized muted brass edges, subtle fine surface scratches, realistic worn metal roughness, plain warm gray background, photorealistic cinematic product reference, soft directional studio light, low saturation, no people, preserve the exact round silhouette case thickness crown position short chain design diagonal lid scratch oxidation edge wear and muted brass color in every view"
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "person, people, face, body, hand, wrist, human model, wristwatch, smartwatch, phone, modern device, multiple different props, readable text, numbers, logo, brand, watermark, top-down view, overhead view, three-quarter perspective, oversaturated, anime, cartoon, illustration, plastic material, low quality, blurry, deformed object"
+    }
+  },
+  "4": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 640,
+      "height": 640,
+      "batch_size": 1
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "4",
+        0
+      ],
+      "seed": 2026071701,
+      "steps": 28,
+      "cfg": 6.5,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 1
+    }
+  },
+  "6": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "6",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_v1_anchor_audit"
+    }
+  },
+  "8": {
+    "class_type": "CLIPVisionLoader",
+    "inputs": {
+      "clip_name": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors"
+    }
+  },
+  "9": {
+    "class_type": "IPAdapterModelLoader",
+    "inputs": {
+      "ipadapter_file": "ip-adapter-plus_sd15.safetensors"
+    }
+  },
+  "10": {
+    "class_type": "IPAdapterAdvanced",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "ipadapter": [
+        "9",
+        0
+      ],
+      "image": [
+        "6",
+        0
+      ],
+      "weight": 0.55,
+      "weight_type": "style transfer precise",
+      "combine_embeds": "average",
+      "start_at": 0,
+      "end_at": 0.65,
+      "embeds_scaling": "V only",
+      "clip_vision": [
+        "8",
+        0
+      ]
+    }
+  },
+  "11": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "professional technical product turnaround board, exactly three equal vertical columns with clean empty gutters, LEFT column strict dead-on front orthographic view, CENTER column strict 90-degree left side orthographic view showing true thickness, RIGHT column strict 180-degree back orthographic view, the exact same single object design and identical scale in every column, camera centered at object mid-height, flat neutral product-reference lighting, deliver separate front side and back orthographic product files at identical scale, single isolated antique brass pocket watch, round case with fixed crown at twelve o clock, short matching brass chain, one distinctive deep diagonal scratch running from upper right to lower left across the closed lid, oxidized muted brass edges, subtle fine surface scratches, realistic worn metal roughness, plain warm gray background, photorealistic cinematic product reference, soft directional studio light, low saturation, no people, preserve the exact round silhouette case thickness crown position short chain design diagonal lid scratch oxidation edge wear and muted brass color in every view"
+    }
+  },
+  "12": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "person, people, face, body, hand, wrist, human model, wristwatch, smartwatch, phone, modern device, multiple different props, readable text, numbers, logo, brand, watermark, top-down view, overhead view, three-quarter perspective, oversaturated, anime, cartoon, illustration, plastic material, low quality, blurry, deformed object, more than three views, fewer than three views, repeated front view, three front views, three-quarter view, top-down view, overhead view, dramatic perspective, different object design between views, inconsistent material, hands, people, readable labels, watermark"
+    }
+  },
+  "13": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 960,
+      "height": 512,
+      "batch_size": 1
+    }
+  },
+  "14": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "10",
+        0
+      ],
+      "positive": [
+        "11",
+        0
+      ],
+      "negative": [
+        "12",
+        0
+      ],
+      "latent_image": [
+        "13",
+        0
+      ],
+      "seed": 2026176430,
+      "steps": 30,
+      "cfg": 6.5,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 1
+    }
+  },
+  "15": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "14",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "16": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "15",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_v1_board_audit"
+    }
+  },
+  "20": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Realistic_Vision_V6.0_NV_B1_fp16.safetensors"
+    }
+  },
+  "21": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "20",
+        1
+      ],
+      "text": "person, people, face, body, hand, wrist, human model, wristwatch, smartwatch, phone, modern device, multiple different props, readable text, numbers, logo, brand, watermark, top-down view, overhead view, three-quarter perspective, oversaturated, anime, cartoon, illustration, plastic material, low quality, blurry, deformed object"
+    }
+  },
+  "100": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "image": [
+        "15",
+        0
+      ],
+      "width": 320,
+      "height": 512,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "101": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "100",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 512,
+      "height": 768,
+      "crop": "disabled"
+    }
+  },
+  "102": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "101",
+        0
+      ],
+      "vae": [
+        "20",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "103": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "20",
+        1
+      ],
+      "text": "RAW photorealistic product reference, strict dead-on front orthographic product view, exact front design, no perspective, complete object centered, preserve the exact silhouette proportions material wear color and signature details from the input crop, single isolated antique brass pocket watch, round case with fixed crown at twelve o clock, short matching brass chain, one distinctive deep diagonal scratch running from upper right to lower left across the closed lid, oxidized muted brass edges, subtle fine surface scratches, realistic worn metal roughness, plain warm gray background, photorealistic cinematic product reference, soft directional studio light, low saturation, no people, preserve the exact round silhouette case thickness crown position short chain design diagonal lid scratch oxidation edge wear and muted brass color in every view"
+    }
+  },
+  "104": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "20",
+        0
+      ],
+      "positive": [
+        "103",
+        0
+      ],
+      "negative": [
+        "21",
+        0
+      ],
+      "latent_image": [
+        "102",
+        0
+      ],
+      "seed": 2026281159,
+      "steps": 20,
+      "cfg": 6.5,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.22
+    }
+  },
+  "105": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "104",
+        0
+      ],
+      "vae": [
+        "20",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "106": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "105",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_v1_front"
+    }
+  },
+  "110": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "image": [
+        "15",
+        0
+      ],
+      "width": 320,
+      "height": 512,
+      "x": 320,
+      "y": 0
+    }
+  },
+  "111": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "110",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 512,
+      "height": 768,
+      "crop": "disabled"
+    }
+  },
+  "112": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "111",
+        0
+      ],
+      "vae": [
+        "20",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "113": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "20",
+        1
+      ],
+      "text": "RAW photorealistic product reference, strict 90-degree left side orthographic product view, true side thickness clearly visible, no front face visible, preserve the exact silhouette proportions material wear color and signature details from the input crop, single isolated antique brass pocket watch, round case with fixed crown at twelve o clock, short matching brass chain, one distinctive deep diagonal scratch running from upper right to lower left across the closed lid, oxidized muted brass edges, subtle fine surface scratches, realistic worn metal roughness, plain warm gray background, photorealistic cinematic product reference, soft directional studio light, low saturation, no people, preserve the exact round silhouette case thickness crown position short chain design diagonal lid scratch oxidation edge wear and muted brass color in every view"
+    }
+  },
+  "114": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "20",
+        0
+      ],
+      "positive": [
+        "113",
+        0
+      ],
+      "negative": [
+        "21",
+        0
+      ],
+      "latent_image": [
+        "112",
+        0
+      ],
+      "seed": 2026385888,
+      "steps": 20,
+      "cfg": 6.5,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.22
+    }
+  },
+  "115": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "114",
+        0
+      ],
+      "vae": [
+        "20",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "116": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "115",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_v1_side"
+    }
+  },
+  "120": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "image": [
+        "15",
+        0
+      ],
+      "width": 320,
+      "height": 512,
+      "x": 640,
+      "y": 0
+    }
+  },
+  "121": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "120",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 512,
+      "height": 768,
+      "crop": "disabled"
+    }
+  },
+  "122": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "121",
+        0
+      ],
+      "vae": [
+        "20",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "123": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "20",
+        1
+      ],
+      "text": "RAW photorealistic product reference, strict 180-degree back orthographic product view, rear construction clearly visible, no front face visible, preserve the exact silhouette proportions material wear color and signature details from the input crop, single isolated antique brass pocket watch, round case with fixed crown at twelve o clock, short matching brass chain, one distinctive deep diagonal scratch running from upper right to lower left across the closed lid, oxidized muted brass edges, subtle fine surface scratches, realistic worn metal roughness, plain warm gray background, photorealistic cinematic product reference, soft directional studio light, low saturation, no people, preserve the exact round silhouette case thickness crown position short chain design diagonal lid scratch oxidation edge wear and muted brass color in every view"
+    }
+  },
+  "124": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "20",
+        0
+      ],
+      "positive": [
+        "123",
+        0
+      ],
+      "negative": [
+        "21",
+        0
+      ],
+      "latent_image": [
+        "122",
+        0
+      ],
+      "seed": 2026490617,
+      "steps": 20,
+      "cfg": 6.5,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.22
+    }
+  },
+  "125": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "124",
+        0
+      ],
+      "vae": [
+        "20",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "126": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "125",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_v1_back"
+    }
+  }
+}

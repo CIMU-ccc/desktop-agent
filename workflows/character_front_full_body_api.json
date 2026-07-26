@@ -1,0 +1,324 @@
+{
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Realistic_Vision_V6.0_NV_B1_fp16.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "IPAdapterUnifiedLoaderFaceID",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "preset": "FACEID PLUS V2",
+      "lora_strength": 0.7,
+      "provider": "CPU"
+    }
+  },
+  "6": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "character_identity_approved_v1.png"
+    }
+  },
+  "7": {
+    "class_type": "IPAdapterFaceID",
+    "inputs": {
+      "model": [
+        "5",
+        0
+      ],
+      "ipadapter": [
+        "5",
+        1
+      ],
+      "image": [
+        "6",
+        0
+      ],
+      "weight": 0.85,
+      "weight_faceidv2": 2.2,
+      "weight_type": "linear",
+      "combine_embeds": "concat",
+      "start_at": 0,
+      "end_at": 1,
+      "embeds_scaling": "V only"
+    }
+  },
+  "8": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "character_pose_sheet.png"
+    }
+  },
+  "9": {
+    "class_type": "OpenposePreprocessor",
+    "inputs": {
+      "image": [
+        "15",
+        0
+      ],
+      "detect_hand": "enable",
+      "detect_body": "enable",
+      "detect_face": "disable",
+      "resolution": 512,
+      "scale_stick_for_xinsr_cn": "disable"
+    }
+  },
+  "10": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "9",
+        0
+      ],
+      "upscale_method": "nearest-exact",
+      "width": 640,
+      "height": 1024,
+      "crop": "disabled"
+    }
+  },
+  "11": {
+    "class_type": "ControlNetLoader",
+    "inputs": {
+      "control_net_name": "control_v11p_sd15_openpose_fp16.safetensors"
+    }
+  },
+  "12": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "text": "(pure solid white background:1.5), (high-key seamless white cyclorama:1.4), isolated single person, strict full-body front orthographic character reference, exact same adult Chinese man as identity reference, directly facing camera, neutral symmetrical standing A-pose, both arms straight down slightly separated from torso, both open hands fully visible, straight parallel legs, both shoes fully visible, black fitted crew-neck shirt, straight black trousers, entire head and feet inside frame, flat shadowless catalog lighting, photorealistic, realistic skin and fabric texture, sharp focus"
+    }
+  },
+  "13": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "text": "(room:1.5), (door:1.5), (window:1.5), interior, architecture, wall panels, curtains, floor boards, furniture, scenery, different person, identity drift, side view, three-quarter view, back view, walking, crossed legs, hands in pockets, hidden hands, cropped head, cropped feet, missing shoes, duplicate person, extra limbs, bad hands, extra fingers, deformed anatomy, coat, long jacket, props, gray background, dark background, gradient background, shadow backdrop, text, watermark, illustration, anime, CGI, blurry, nsfw"
+    }
+  },
+  "14": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": [
+        "12",
+        0
+      ],
+      "negative": [
+        "13",
+        0
+      ],
+      "control_net": [
+        "11",
+        0
+      ],
+      "image": [
+        "10",
+        0
+      ],
+      "strength": 1.15,
+      "start_percent": 0,
+      "end_percent": 0.95,
+      "vae": [
+        "4",
+        2
+      ]
+    }
+  },
+  "15": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "image": [
+        "8",
+        0
+      ],
+      "width": 512,
+      "height": 1024,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "100": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "batch_size": 1,
+      "width": 640,
+      "height": 1024
+    }
+  },
+  "101": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "7",
+        0
+      ],
+      "positive": [
+        "14",
+        0
+      ],
+      "negative": [
+        "14",
+        1
+      ],
+      "latent_image": [
+        "100",
+        0
+      ],
+      "seed": 524287,
+      "steps": 36,
+      "cfg": 5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1
+    }
+  },
+  "102": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "101",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ]
+    }
+  },
+  "103": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_front_full_body_round2_candidate1",
+      "images": [
+        "102",
+        0
+      ]
+    }
+  },
+  "110": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "batch_size": 1,
+      "width": 640,
+      "height": 1024
+    }
+  },
+  "111": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "7",
+        0
+      ],
+      "positive": [
+        "14",
+        0
+      ],
+      "negative": [
+        "14",
+        1
+      ],
+      "latent_image": [
+        "110",
+        0
+      ],
+      "seed": 629016,
+      "steps": 36,
+      "cfg": 5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1
+    }
+  },
+  "112": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "111",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ]
+    }
+  },
+  "113": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_front_full_body_round2_candidate2",
+      "images": [
+        "112",
+        0
+      ]
+    }
+  },
+  "120": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "batch_size": 1,
+      "width": 640,
+      "height": 1024
+    }
+  },
+  "121": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "7",
+        0
+      ],
+      "positive": [
+        "14",
+        0
+      ],
+      "negative": [
+        "14",
+        1
+      ],
+      "latent_image": [
+        "120",
+        0
+      ],
+      "seed": 733745,
+      "steps": 36,
+      "cfg": 5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1
+    }
+  },
+  "122": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "121",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ]
+    }
+  },
+  "123": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_front_full_body_round2_candidate3",
+      "images": [
+        "122",
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Deliberate_v2.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "anime, cartoon, 2d, cel shading, illustration, digital painting, vector, line art, comic, manga, concept art, game asset, 3d render, cgi, plastic toy, low poly, flat shading, posterized, outline, ink, people, person, face, body, hands, wall clock, watch dial, clock hand, numerals, text, logo, watermark, multiple objects, dramatic perspective"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_front_base_v5.png"
+    }
+  },
+  "11": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "10",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "12": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(camera-captured RAW product photograph:1.7), (photorealistic physically based metal:1.6), (real brass surface with natural micro-reflections:1.45), one complete closed-lid aged brass pocket-watch case prop, separate ribbed crown, short connector and hanging bow, plain closed front and back lids, no dial, (irregular real patina and worn metal rim:1.35), uniform warm gray studio sweep, soft diffuse photographic product lighting, subtle natural contact shadow, no graphic edges and no stylization, strict dead-on front orthographic product photograph, one short recessed diagonal wear scratch on the front lid"
+    }
+  },
+  "13": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "12",
+        0
+      ],
+      "negative": [
+        "2",
+        0
+      ],
+      "latent_image": [
+        "11",
+        0
+      ],
+      "seed": 2026071831,
+      "steps": 24,
+      "cfg": 4.8,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.24
+    }
+  },
+  "14": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "13",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "15": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "14",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/checkpoint_deliberate_front"
+    }
+  },
+  "20": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_side_base_v5.png"
+    }
+  },
+  "21": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "20",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "22": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(camera-captured RAW product photograph:1.7), (photorealistic physically based metal:1.6), (real brass surface with natural micro-reflections:1.45), one complete closed-lid aged brass pocket-watch case prop, separate ribbed crown, short connector and hanging bow, plain closed front and back lids, no dial, (irregular real patina and worn metal rim:1.35), uniform warm gray studio sweep, soft diffuse photographic product lighting, subtle natural contact shadow, no graphic edges and no stylization, strict 90-degree left side orthographic product photograph, true narrow edge-on case profile with believable thickness, no front face visible"
+    }
+  },
+  "23": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "22",
+        0
+      ],
+      "negative": [
+        "2",
+        0
+      ],
+      "latent_image": [
+        "21",
+        0
+      ],
+      "seed": 2026071831,
+      "steps": 24,
+      "cfg": 4.8,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.24
+    }
+  },
+  "24": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "23",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "25": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "24",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/checkpoint_deliberate_side"
+    }
+  },
+  "30": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_back_base_v5.png"
+    }
+  },
+  "31": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "30",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "32": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(camera-captured RAW product photograph:1.7), (photorealistic physically based metal:1.6), (real brass surface with natural micro-reflections:1.45), one complete closed-lid aged brass pocket-watch case prop, separate ribbed crown, short connector and hanging bow, plain closed front and back lids, no dial, (irregular real patina and worn metal rim:1.35), uniform warm gray studio sweep, soft diffuse photographic product lighting, subtle natural contact shadow, no graphic edges and no stylization, strict 180-degree back orthographic product photograph, plain uninterrupted rear caseback, no mark and no inner ring"
+    }
+  },
+  "33": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "32",
+        0
+      ],
+      "negative": [
+        "2",
+        0
+      ],
+      "latent_image": [
+        "31",
+        0
+      ],
+      "seed": 2026071831,
+      "steps": 24,
+      "cfg": 4.8,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.24
+    }
+  },
+  "34": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "33",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "35": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "34",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/checkpoint_deliberate_back"
+    }
+  }
+}

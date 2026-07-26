@@ -1,0 +1,459 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "character_stage3_back_boot_v24_rgb.png"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "character_stage3_back_boot_v24_alpha.png"
+    }
+  },
+  "3": {
+    "class_type": "InvertMask",
+    "inputs": {
+      "mask": [
+        "2",
+        1
+      ]
+    }
+  },
+  "4": {
+    "class_type": "ImageToMask",
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "channel": "red"
+    }
+  },
+  "5": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0,
+      "width": 512,
+      "height": 896
+    }
+  },
+  "6": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 1,
+      "width": 512,
+      "height": 156
+    }
+  },
+  "7": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "5",
+        0
+      ],
+      "source": [
+        "6",
+        0
+      ],
+      "x": 0,
+      "y": 740,
+      "operation": "add"
+    }
+  },
+  "8": {
+    "class_type": "InvertMask",
+    "inputs": {
+      "mask": [
+        "7",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "3",
+        0
+      ],
+      "source": [
+        "8",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "operation": "multiply"
+    }
+  },
+  "20": {
+    "class_type": "ThresholdMask",
+    "inputs": {
+      "mask": [
+        "4",
+        0
+      ],
+      "value": 0.2
+    }
+  },
+  "21": {
+    "class_type": "InvertMask",
+    "inputs": {
+      "mask": [
+        "20",
+        0
+      ]
+    }
+  },
+  "22": {
+    "class_type": "GrowMask",
+    "inputs": {
+      "mask": [
+        "21",
+        0
+      ],
+      "expand": 1,
+      "tapered_corners": true
+    }
+  },
+  "23": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "22",
+        0
+      ],
+      "left": 1,
+      "top": 1,
+      "right": 1,
+      "bottom": 1
+    }
+  },
+  "24": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "23",
+        0
+      ],
+      "source": [
+        "3",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "operation": "multiply"
+    }
+  },
+  "25": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "24",
+        0
+      ],
+      "source": [
+        "7",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "operation": "multiply"
+    }
+  },
+  "26": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "9",
+        0
+      ],
+      "source": [
+        "25",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "operation": "add"
+    }
+  },
+  "27": {
+    "class_type": "InvertMask",
+    "inputs": {
+      "mask": [
+        "26",
+        0
+      ]
+    }
+  },
+  "28": {
+    "class_type": "JoinImageWithAlpha",
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "alpha": [
+        "27",
+        0
+      ]
+    }
+  },
+  "29": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_stage3_back_boot_v24_alpha_t02",
+      "images": [
+        "28",
+        0
+      ]
+    }
+  },
+  "30": {
+    "class_type": "ThresholdMask",
+    "inputs": {
+      "mask": [
+        "4",
+        0
+      ],
+      "value": 0.25
+    }
+  },
+  "31": {
+    "class_type": "InvertMask",
+    "inputs": {
+      "mask": [
+        "30",
+        0
+      ]
+    }
+  },
+  "32": {
+    "class_type": "GrowMask",
+    "inputs": {
+      "mask": [
+        "31",
+        0
+      ],
+      "expand": 1,
+      "tapered_corners": true
+    }
+  },
+  "33": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "32",
+        0
+      ],
+      "left": 1,
+      "top": 1,
+      "right": 1,
+      "bottom": 1
+    }
+  },
+  "34": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "33",
+        0
+      ],
+      "source": [
+        "3",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "operation": "multiply"
+    }
+  },
+  "35": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "34",
+        0
+      ],
+      "source": [
+        "7",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "operation": "multiply"
+    }
+  },
+  "36": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "9",
+        0
+      ],
+      "source": [
+        "35",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "operation": "add"
+    }
+  },
+  "37": {
+    "class_type": "InvertMask",
+    "inputs": {
+      "mask": [
+        "36",
+        0
+      ]
+    }
+  },
+  "38": {
+    "class_type": "JoinImageWithAlpha",
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "alpha": [
+        "37",
+        0
+      ]
+    }
+  },
+  "39": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_stage3_back_boot_v24_alpha_t025",
+      "images": [
+        "38",
+        0
+      ]
+    }
+  },
+  "40": {
+    "class_type": "ThresholdMask",
+    "inputs": {
+      "mask": [
+        "4",
+        0
+      ],
+      "value": 0.3
+    }
+  },
+  "41": {
+    "class_type": "InvertMask",
+    "inputs": {
+      "mask": [
+        "40",
+        0
+      ]
+    }
+  },
+  "42": {
+    "class_type": "GrowMask",
+    "inputs": {
+      "mask": [
+        "41",
+        0
+      ],
+      "expand": 1,
+      "tapered_corners": true
+    }
+  },
+  "43": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "42",
+        0
+      ],
+      "left": 1,
+      "top": 1,
+      "right": 1,
+      "bottom": 1
+    }
+  },
+  "44": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "43",
+        0
+      ],
+      "source": [
+        "3",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "operation": "multiply"
+    }
+  },
+  "45": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "44",
+        0
+      ],
+      "source": [
+        "7",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "operation": "multiply"
+    }
+  },
+  "46": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "9",
+        0
+      ],
+      "source": [
+        "45",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "operation": "add"
+    }
+  },
+  "47": {
+    "class_type": "InvertMask",
+    "inputs": {
+      "mask": [
+        "46",
+        0
+      ]
+    }
+  },
+  "48": {
+    "class_type": "JoinImageWithAlpha",
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "alpha": [
+        "47",
+        0
+      ]
+    }
+  },
+  "49": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_stage3_back_boot_v24_alpha_t03",
+      "images": [
+        "48",
+        0
+      ]
+    }
+  }
+}

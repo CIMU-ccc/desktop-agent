@@ -1,0 +1,40 @@
+name: Bug report
+description: 报告可复现的软件问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请勿粘贴 API Key、Bearer Token、完整剧本或未脱敏的商业素材。优先附加软件导出的脱敏诊断。
+  - type: input
+    id: version
+    attributes:
+      label: 剧本Agent 版本
+      placeholder: 0.4.0
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: GPU 运行位置
+      options:
+        - 未启用 ComfyUI
+        - 本机
+        - 局域网电脑
+        - 云端 GPU
+        - 混合节点
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 写明操作顺序、预期结果和实际结果。
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: 脱敏诊断信息
+      description: 可填写诊断文件中的错误摘要；不要包含密钥或商业剧本正文。

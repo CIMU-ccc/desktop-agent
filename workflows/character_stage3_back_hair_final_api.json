@@ -1,0 +1,255 @@
+{
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Realistic_Vision_V6.0_NV_B1_fp16.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "character_stage3_back_unbelted_base.png"
+    }
+  },
+  "11": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "text": "photorealistic rear view of the same adult Chinese man, messy tousled layered black hair with visible individual locks, voluminous irregular crown silhouette with several short spiky tufts, full textured back of head and slightly layered nape, natural black hair sheen, same studio lighting, seamless neck and collar"
+    }
+  },
+  "12": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "text": "buzz cut, crew cut, flat round hair, smooth helmet hair, shaved sides, bald spot, long ponytail, mullet, feminine hair, face visible, deformed ear, duplicate head, patch edge, blur, text, anime"
+    }
+  },
+  "13": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0,
+      "width": 512,
+      "height": 896
+    }
+  },
+  "14": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 1,
+      "width": 135,
+      "height": 150
+    }
+  },
+  "15": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "13",
+        0
+      ],
+      "source": [
+        "14",
+        0
+      ],
+      "x": 205,
+      "y": 42,
+      "operation": "add"
+    }
+  },
+  "16": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "15",
+        0
+      ],
+      "left": 14,
+      "top": 14,
+      "right": 14,
+      "bottom": 14
+    }
+  },
+  "17": {
+    "class_type": "InpaintModelConditioning",
+    "inputs": {
+      "positive": [
+        "11",
+        0
+      ],
+      "negative": [
+        "12",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ],
+      "pixels": [
+        "5",
+        0
+      ],
+      "mask": [
+        "16",
+        0
+      ],
+      "noise_mask": true
+    }
+  },
+  "100": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "positive": [
+        "17",
+        0
+      ],
+      "negative": [
+        "17",
+        1
+      ],
+      "latent_image": [
+        "17",
+        2
+      ],
+      "seed": 65011703,
+      "steps": 38,
+      "cfg": 4.3,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.48
+    }
+  },
+  "101": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "100",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ]
+    }
+  },
+  "102": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_stage3_back_hair_final_d048",
+      "images": [
+        "101",
+        0
+      ]
+    }
+  },
+  "110": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "positive": [
+        "17",
+        0
+      ],
+      "negative": [
+        "17",
+        1
+      ],
+      "latent_image": [
+        "17",
+        2
+      ],
+      "seed": 65116432,
+      "steps": 38,
+      "cfg": 4.3,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.62
+    }
+  },
+  "111": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "110",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ]
+    }
+  },
+  "112": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_stage3_back_hair_final_d062",
+      "images": [
+        "111",
+        0
+      ]
+    }
+  },
+  "120": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "positive": [
+        "17",
+        0
+      ],
+      "negative": [
+        "17",
+        1
+      ],
+      "latent_image": [
+        "17",
+        2
+      ],
+      "seed": 65221161,
+      "steps": 38,
+      "cfg": 4.3,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.76
+    }
+  },
+  "121": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "120",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ]
+    }
+  },
+  "122": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_stage3_back_hair_final_d076",
+      "images": [
+        "121",
+        0
+      ]
+    }
+  }
+}

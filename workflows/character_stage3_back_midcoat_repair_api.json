@@ -1,0 +1,255 @@
+{
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Deliberate_v2.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "character_stage3_back_straight_belted_base.png"
+    }
+  },
+  "11": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "text": "photorealistic plain central back panel of a black longline open-front jacket, uninterrupted continuous matte black fabric across the natural waist, relaxed straight uncinched garment silhouette, subtle narrow vertical center-back seam and natural vertical folds, straight symmetrical knee-length coat, seamless same fabric and lighting"
+    }
+  },
+  "12": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "text": "belt, coat belt, waist belt, strap, sash, buckle, cinched waist, gathered waist, horizontal band, horizontal seam, waistband, trench belt, tied fabric, tailcoat, split tails, cape, military coat, cropped jacket, patch boundary, blur, melted garment, duplicate seam, logo, text, anime"
+    }
+  },
+  "13": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0,
+      "width": 512,
+      "height": 896
+    }
+  },
+  "14": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 1,
+      "width": 248,
+      "height": 270
+    }
+  },
+  "15": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "13",
+        0
+      ],
+      "source": [
+        "14",
+        0
+      ],
+      "x": 132,
+      "y": 255,
+      "operation": "add"
+    }
+  },
+  "16": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "15",
+        0
+      ],
+      "left": 26,
+      "top": 26,
+      "right": 26,
+      "bottom": 26
+    }
+  },
+  "17": {
+    "class_type": "InpaintModelConditioning",
+    "inputs": {
+      "positive": [
+        "11",
+        0
+      ],
+      "negative": [
+        "12",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ],
+      "pixels": [
+        "5",
+        0
+      ],
+      "mask": [
+        "16",
+        0
+      ],
+      "noise_mask": true
+    }
+  },
+  "100": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "positive": [
+        "17",
+        0
+      ],
+      "negative": [
+        "17",
+        1
+      ],
+      "latent_image": [
+        "17",
+        2
+      ],
+      "seed": 49283077,
+      "steps": 40,
+      "cfg": 4.4,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.56
+    }
+  },
+  "101": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "100",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ]
+    }
+  },
+  "102": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_stage3_back_midcoat_repair_d056",
+      "images": [
+        "101",
+        0
+      ]
+    }
+  },
+  "110": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "positive": [
+        "17",
+        0
+      ],
+      "negative": [
+        "17",
+        1
+      ],
+      "latent_image": [
+        "17",
+        2
+      ],
+      "seed": 49387806,
+      "steps": 40,
+      "cfg": 4.4,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.7
+    }
+  },
+  "111": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "110",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ]
+    }
+  },
+  "112": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_stage3_back_midcoat_repair_d07",
+      "images": [
+        "111",
+        0
+      ]
+    }
+  },
+  "120": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "positive": [
+        "17",
+        0
+      ],
+      "negative": [
+        "17",
+        1
+      ],
+      "latent_image": [
+        "17",
+        2
+      ],
+      "seed": 49492535,
+      "steps": 40,
+      "cfg": 4.4,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.84
+    }
+  },
+  "121": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "120",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ]
+    }
+  },
+  "122": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_stage3_back_midcoat_repair_d084",
+      "images": [
+        "121",
+        0
+      ]
+    }
+  }
+}

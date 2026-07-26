@@ -1,0 +1,329 @@
+{
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_photoreal_v3_front_input.png"
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_front_base_v5.png"
+    }
+  },
+  "12": {
+    "class_type": "ColorTransfer",
+    "inputs": {
+      "image_target": [
+        "10",
+        0
+      ],
+      "image_ref": [
+        "11",
+        0
+      ],
+      "method": "reinhard_lab",
+      "source_stats": "per_frame",
+      "strength": 0.14
+    }
+  },
+  "13": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_front_material_v1.png"
+    }
+  },
+  "14": {
+    "class_type": "ImageBlend",
+    "inputs": {
+      "image1": [
+        "12",
+        0
+      ],
+      "image2": [
+        "13",
+        0
+      ],
+      "blend_factor": 0.42,
+      "blend_mode": "soft_light"
+    }
+  },
+  "15": {
+    "class_type": "LoadImageMask",
+    "inputs": {
+      "image": "prop_planar_round_front_material_mask_v1.png",
+      "channel": "red"
+    }
+  },
+  "16": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "15",
+        0
+      ],
+      "left": 2,
+      "top": 2,
+      "right": 2,
+      "bottom": 2
+    }
+  },
+  "17": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "12",
+        0
+      ],
+      "source": [
+        "14",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "16",
+        0
+      ]
+    }
+  },
+  "18": {
+    "class_type": "AdjustContrast",
+    "inputs": {
+      "images": [
+        "17",
+        0
+      ],
+      "factor": 0.97
+    }
+  },
+  "19": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "18",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_photoreal_v5_front"
+    }
+  },
+  "20": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_photoreal_v3_side_input.png"
+    }
+  },
+  "21": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_side_base_v5.png"
+    }
+  },
+  "22": {
+    "class_type": "ColorTransfer",
+    "inputs": {
+      "image_target": [
+        "20",
+        0
+      ],
+      "image_ref": [
+        "21",
+        0
+      ],
+      "method": "reinhard_lab",
+      "source_stats": "per_frame",
+      "strength": 0.14
+    }
+  },
+  "23": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_side_material_v1.png"
+    }
+  },
+  "24": {
+    "class_type": "ImageBlend",
+    "inputs": {
+      "image1": [
+        "22",
+        0
+      ],
+      "image2": [
+        "23",
+        0
+      ],
+      "blend_factor": 0.42,
+      "blend_mode": "soft_light"
+    }
+  },
+  "25": {
+    "class_type": "LoadImageMask",
+    "inputs": {
+      "image": "prop_planar_round_side_material_mask_v1.png",
+      "channel": "red"
+    }
+  },
+  "26": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "25",
+        0
+      ],
+      "left": 2,
+      "top": 2,
+      "right": 2,
+      "bottom": 2
+    }
+  },
+  "27": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "22",
+        0
+      ],
+      "source": [
+        "24",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "26",
+        0
+      ]
+    }
+  },
+  "28": {
+    "class_type": "AdjustContrast",
+    "inputs": {
+      "images": [
+        "27",
+        0
+      ],
+      "factor": 0.97
+    }
+  },
+  "29": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "28",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_photoreal_v5_side"
+    }
+  },
+  "30": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_photoreal_v3_back_input.png"
+    }
+  },
+  "31": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_back_base_v5.png"
+    }
+  },
+  "32": {
+    "class_type": "ColorTransfer",
+    "inputs": {
+      "image_target": [
+        "30",
+        0
+      ],
+      "image_ref": [
+        "31",
+        0
+      ],
+      "method": "reinhard_lab",
+      "source_stats": "per_frame",
+      "strength": 0.14
+    }
+  },
+  "33": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_back_material_v1.png"
+    }
+  },
+  "34": {
+    "class_type": "ImageBlend",
+    "inputs": {
+      "image1": [
+        "32",
+        0
+      ],
+      "image2": [
+        "33",
+        0
+      ],
+      "blend_factor": 0.42,
+      "blend_mode": "soft_light"
+    }
+  },
+  "35": {
+    "class_type": "LoadImageMask",
+    "inputs": {
+      "image": "prop_planar_round_back_material_mask_v1.png",
+      "channel": "red"
+    }
+  },
+  "36": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "35",
+        0
+      ],
+      "left": 2,
+      "top": 2,
+      "right": 2,
+      "bottom": 2
+    }
+  },
+  "37": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "32",
+        0
+      ],
+      "source": [
+        "34",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "36",
+        0
+      ]
+    }
+  },
+  "38": {
+    "class_type": "AdjustContrast",
+    "inputs": {
+      "images": [
+        "37",
+        0
+      ],
+      "factor": 0.97
+    }
+  },
+  "39": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "38",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_photoreal_v5_back"
+    }
+  }
+}

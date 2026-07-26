@@ -1,0 +1,276 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Deliberate_v2.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(object-only commercial catalog photograph:1.5), (one complete isolated inanimate prop:1.5), (no people and no living beings:1.5), strict dead-on front elevation, camera exactly perpendicular to the front face at object mid-height, entire object and all attached parts fully inside frame with generous margin, single closed assembled object, centered symmetrical composition, plain seamless warm gray studio background, soft even product lighting, no perspective distortion, (one antique brass pocket watch:1.5), (closed round pocket watch case:1.4), (solid closed front lid:1.35), hanging vertically, front lid facing directly toward camera, fixed crown at twelve o clock, short brass chain neatly coiled entirely inside frame, one single deep diagonal scratch from upper right to lower left on the closed lid, oxidized muted brass, worn edges, realistic metal roughness, low saturation, photorealistic"
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "nsfw, nude, naked, topless, exposed breasts, nipples, genitalia, lingerie, underwear, erotic, pornographic, fetish, suggestive pose, person, people, woman, man, girl, boy, child, face, body, skin, human, human model, fashion photo, people, person, woman, man, face, body, skin, hand, wrist, open watch, visible dial, clock hands, watch face, roman numerals, numbers, long chain, chain outside frame, multiple scratches, radial scratches, modern wristwatch, smartwatch, phone, anime, cartoon, illustration, plastic, blurry, cropped object, object touching frame, macro close-up, top-down, overhead, three-quarter view, diagonal camera, open object, disassembled parts, exploded view, multiple objects, duplicate object, dramatic shadow, text, numbers, logo, watermark"
+    }
+  },
+  "10": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 640,
+      "height": 640,
+      "batch_size": 1
+    }
+  },
+  "11": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "10",
+        0
+      ],
+      "seed": 2026071711,
+      "steps": 30,
+      "cfg": 6.2,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 1
+    }
+  },
+  "12": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "13": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "12",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_anchor_v2_anchor_candidate_1"
+    }
+  },
+  "20": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 640,
+      "height": 640,
+      "batch_size": 1
+    }
+  },
+  "21": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "20",
+        0
+      ],
+      "seed": 2026176440,
+      "steps": 30,
+      "cfg": 6.2,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 1
+    }
+  },
+  "22": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "21",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "23": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "22",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_anchor_v2_anchor_candidate_2"
+    }
+  },
+  "30": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 640,
+      "height": 640,
+      "batch_size": 1
+    }
+  },
+  "31": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "30",
+        0
+      ],
+      "seed": 2026281169,
+      "steps": 30,
+      "cfg": 6.2,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 1
+    }
+  },
+  "32": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "31",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "33": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "32",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_anchor_v2_anchor_candidate_3"
+    }
+  },
+  "40": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 640,
+      "height": 640,
+      "batch_size": 1
+    }
+  },
+  "41": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "40",
+        0
+      ],
+      "seed": 2026385898,
+      "steps": 30,
+      "cfg": 6.2,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 1
+    }
+  },
+  "42": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "41",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "43": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "42",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_anchor_v2_anchor_candidate_4"
+    }
+  }
+}

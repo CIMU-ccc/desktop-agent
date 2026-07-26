@@ -1,0 +1,69 @@
+# Dependencies and build output
+node_modules/
+dist-local/
+
+# Local secrets and signing material
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.pem
+*.key
+*.cer
+
+# Runtime workspace, encrypted credentials, memory, diagnostics and backups
+workspace/
+logs/
+backups/
+settings.json
+memory-key.json
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Local production assets, model files and design-software caches
+assets/
+_assetcache/
+.c4d-prefs-*/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.psd
+*.psb
+
+# Generated test evidence and private continuation notes
+tests/**/*.png
+tests/**/*.jpg
+tests/**/*.jpeg
+tests/live-output/
+tests/recent-comfy/
+tests/live-*.js
+!tests/live-legacy-security-storage-smoke.js
+!tests/live-review-character-stage2-final.js
+!tests/live-review-character-stage3-side.js
+!tests/live-review-character-stage3-back-preflight.js
+!tests/live-review-character-stage3-back-final.js
+!tests/live-review-character-stage3-front-side-joint.js
+!tests/live-review-character-stage3-joint.js
+tests/compare-*.js
+tests/create-*.js
+tests/export-*.js
+tests/inspect-*.js
+tests/layout-diagnostics.js
+tests/prepare-*.js
+tests/select-*.js
+tests/update-*.js
+tests/write-*.js
+CONTINUE_TASK.md
+
+# Language and editor caches
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

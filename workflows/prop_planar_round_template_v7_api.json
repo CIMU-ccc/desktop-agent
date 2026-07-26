@@ -1,0 +1,508 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Realistic_Vision_V6.0_NV_B1_fp16.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "90",
+        1
+      ],
+      "text": "nsfw, nude, naked, topless, lingerie, underwear, erotic, pornographic, person, people, woman, man, girl, boy, child, face, body, skin, human, human model, hand, wrist, fashion photo, wall clock, large clock, mounted clock, clock on wall, building clock, gemstone, jewel, diamond, ruby, sapphire, blue stone, Roman numerals, clock dial, watch dial, watch hands, hour markers, ornate sunburst, baroque decoration, black background, striped background, high saturation, mirror polish, dramatic specular, hard shadow, cropped object, object touching frame, macro close-up, top-down, overhead, three-quarter view, diagonal camera, disassembled parts, exploded view, multiple objects, duplicate object, text, logo, watermark, person, people, woman, man, face, body, skin, hand, wrist, wall clock, mounted clock, large clock, watch dial, clock dial, hands, numerals, Roman numerals, hour markers, tick marks, perimeter markers, radial dashes, engraved scale, repeating embossed pattern, decorative motifs, gemstone, jewel, modern wristwatch, smartwatch, phone, multiple objects, text, logo, brand, watermark, top-down, overhead, three-quarter view, ornate decoration, mirror polish, hard shadow, anime, cartoon, illustration, plastic, low quality, blurry"
+    }
+  },
+  "3": {
+    "class_type": "ControlNetLoader",
+    "inputs": {
+      "control_net_name": "control_v11p_sd15_canny_fp16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_front_base_v2.png"
+    }
+  },
+  "5": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "4",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "6": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_front_canny_v2.png"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "90",
+        1
+      ],
+      "text": "(object-only commercial catalog photograph:1.5), (one complete isolated inanimate prop:1.5), (strict dead-on front orthographic product view:1.6), (plain solid closed circular front lid:1.5), (one single diagonal scratch from upper right to lower left:1.4), small handheld five-centimeter antique pocket watch, crown and circular hanging bow at the top, no dial no numerals no gemstone no ornate decoration, matte oxidized brass with restrained highlight, uniform warm gray studio background, soft diffuse product light, one small handheld antique brass pocket watch, round closed case, clearly separate wide ribbed winding crown knob, short narrow connector stem and circular hanging bow at twelve o clock, plain uninterrupted solid closed lid, one diagonal scratch on the front lid only, muted matte brushed oxidized brass, dense subtle irregular directional brushing, continuous low-contrast edge abrasion without markers, realistic restrained metal texture, uniform warm gray background, soft diffuse product light, low saturation, no people, preserve the same round case proportions five-millimeter thickness clearly separate ribbed crown knob short connector circular bow aged brass color matte brushed finish continuous edge abrasion background and light direction; keep all lids blank and free of dial markings"
+    }
+  },
+  "8": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": [
+        "7",
+        0
+      ],
+      "negative": [
+        "2",
+        0
+      ],
+      "control_net": [
+        "3",
+        0
+      ],
+      "image": [
+        "6",
+        0
+      ],
+      "strength": 1.18,
+      "start_percent": 0,
+      "end_percent": 0.85,
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "9": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "90",
+        0
+      ],
+      "positive": [
+        "8",
+        0
+      ],
+      "negative": [
+        "8",
+        1
+      ],
+      "latent_image": [
+        "5",
+        0
+      ],
+      "seed": 2026071773,
+      "steps": 22,
+      "cfg": 5.4,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.31
+    }
+  },
+  "10": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "9",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "11": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "81",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_template_v7_front"
+    }
+  },
+  "12": {
+    "class_type": "CLIPVisionLoader",
+    "inputs": {
+      "clip_name": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors"
+    }
+  },
+  "13": {
+    "class_type": "IPAdapterModelLoader",
+    "inputs": {
+      "ipadapter_file": "ip-adapter-plus_sd15.safetensors"
+    }
+  },
+  "14": {
+    "class_type": "IPAdapterAdvanced",
+    "inputs": {
+      "model": [
+        "90",
+        0
+      ],
+      "ipadapter": [
+        "13",
+        0
+      ],
+      "image": [
+        "81",
+        0
+      ],
+      "weight": 0.5,
+      "weight_type": "style transfer precise",
+      "combine_embeds": "average",
+      "start_at": 0,
+      "end_at": 0.72,
+      "embeds_scaling": "V only",
+      "clip_vision": [
+        "12",
+        0
+      ]
+    }
+  },
+  "20": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_side_base_v2.png"
+    }
+  },
+  "21": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "20",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "22": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_side_canny_v2.png"
+    }
+  },
+  "23": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "90",
+        1
+      ],
+      "text": "(object-only commercial catalog photograph:1.5), (one complete isolated inanimate prop:1.5), (strict 90-degree left side orthographic product view:1.7), (thin closed case edge profile with believable five-millimeter thickness:1.6), small handheld antique pocket watch, plain aged brass rim with crown and circular hanging bow at the top, no dial no markings no jewelry, matte oxidized brass with restrained highlight, uniform warm gray studio background, soft diffuse product light, one small handheld antique brass pocket watch, round closed case, clearly separate wide ribbed winding crown knob, short narrow connector stem and circular hanging bow at twelve o clock, plain uninterrupted solid closed lid, one diagonal scratch on the front lid only, muted matte brushed oxidized brass, dense subtle irregular directional brushing, continuous low-contrast edge abrasion without markers, realistic restrained metal texture, uniform warm gray background, soft diffuse product light, low saturation, no people, preserve the same round case proportions five-millimeter thickness clearly separate ribbed crown knob short connector circular bow aged brass color matte brushed finish continuous edge abrasion background and light direction; keep all lids blank and free of dial markings"
+    }
+  },
+  "24": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": [
+        "23",
+        0
+      ],
+      "negative": [
+        "2",
+        0
+      ],
+      "control_net": [
+        "3",
+        0
+      ],
+      "image": [
+        "22",
+        0
+      ],
+      "strength": 1.18,
+      "start_percent": 0,
+      "end_percent": 0.85,
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "25": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "14",
+        0
+      ],
+      "positive": [
+        "24",
+        0
+      ],
+      "negative": [
+        "24",
+        1
+      ],
+      "latent_image": [
+        "21",
+        0
+      ],
+      "seed": 2026176502,
+      "steps": 22,
+      "cfg": 5.4,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.31
+    }
+  },
+  "26": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "25",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "27": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "29",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_template_v7_side"
+    }
+  },
+  "28": {
+    "class_type": "ImageSharpen",
+    "inputs": {
+      "image": [
+        "26",
+        0
+      ],
+      "sharpen_radius": 2,
+      "sigma": 1,
+      "alpha": 1.35
+    }
+  },
+  "29": {
+    "class_type": "AdjustContrast",
+    "inputs": {
+      "images": [
+        "28",
+        0
+      ],
+      "factor": 1.12
+    }
+  },
+  "40": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_back_base_v2.png"
+    }
+  },
+  "41": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "40",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "42": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_back_canny_v2.png"
+    }
+  },
+  "43": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "90",
+        1
+      ],
+      "text": "(object-only commercial catalog photograph:1.5), (one complete isolated inanimate prop:1.5), (strict 180-degree back orthographic product view:1.7), (plain solid closed circular rear caseback:1.6), small handheld antique pocket watch, subtle concentric machining and restrained edge wear only, crown and circular hanging bow at the top, no dial no numerals no gemstone no ornate decoration, matte oxidized brass with restrained highlight, uniform warm gray studio background, soft diffuse product light, one small handheld antique brass pocket watch, round closed case, clearly separate wide ribbed winding crown knob, short narrow connector stem and circular hanging bow at twelve o clock, plain uninterrupted solid closed lid, one diagonal scratch on the front lid only, muted matte brushed oxidized brass, dense subtle irregular directional brushing, continuous low-contrast edge abrasion without markers, realistic restrained metal texture, uniform warm gray background, soft diffuse product light, low saturation, no people, preserve the same round case proportions five-millimeter thickness clearly separate ribbed crown knob short connector circular bow aged brass color matte brushed finish continuous edge abrasion background and light direction; keep all lids blank and free of dial markings"
+    }
+  },
+  "44": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": [
+        "43",
+        0
+      ],
+      "negative": [
+        "2",
+        0
+      ],
+      "control_net": [
+        "3",
+        0
+      ],
+      "image": [
+        "42",
+        0
+      ],
+      "strength": 1.13,
+      "start_percent": 0,
+      "end_percent": 0.85,
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "45": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "14",
+        0
+      ],
+      "positive": [
+        "44",
+        0
+      ],
+      "negative": [
+        "44",
+        1
+      ],
+      "latent_image": [
+        "41",
+        0
+      ],
+      "seed": 2026281231,
+      "steps": 22,
+      "cfg": 5.4,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.31
+    }
+  },
+  "46": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "45",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "47": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "49",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_template_v7_back"
+    }
+  },
+  "48": {
+    "class_type": "ImageSharpen",
+    "inputs": {
+      "image": [
+        "46",
+        0
+      ],
+      "sharpen_radius": 2,
+      "sigma": 1,
+      "alpha": 1.35
+    }
+  },
+  "49": {
+    "class_type": "AdjustContrast",
+    "inputs": {
+      "images": [
+        "48",
+        0
+      ],
+      "factor": 1.12
+    }
+  },
+  "80": {
+    "class_type": "ImageSharpen",
+    "inputs": {
+      "image": [
+        "10",
+        0
+      ],
+      "sharpen_radius": 2,
+      "sigma": 1,
+      "alpha": 1.35
+    }
+  },
+  "81": {
+    "class_type": "AdjustContrast",
+    "inputs": {
+      "images": [
+        "80",
+        0
+      ],
+      "factor": 1.12
+    }
+  },
+  "90": {
+    "class_type": "LoraLoader",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "clip": [
+        "1",
+        1
+      ],
+      "lora_name": "more_details.safetensors",
+      "strength_model": 0.34,
+      "strength_clip": 0.2
+    }
+  }
+}

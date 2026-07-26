@@ -1,0 +1,294 @@
+{
+  "4": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "character_stage3_back_r4c1_base.png"
+    }
+  },
+  "5": {
+    "class_type": "ImageToMask",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ],
+      "channel": "red"
+    }
+  },
+  "6": {
+    "class_type": "ThresholdMask",
+    "inputs": {
+      "mask": [
+        "5",
+        0
+      ],
+      "value": 0.28
+    }
+  },
+  "7": {
+    "class_type": "InvertMask",
+    "inputs": {
+      "mask": [
+        "6",
+        0
+      ]
+    }
+  },
+  "8": {
+    "class_type": "GrowMask",
+    "inputs": {
+      "mask": [
+        "7",
+        0
+      ],
+      "expand": -2,
+      "tapered_corners": true
+    }
+  },
+  "100": {
+    "class_type": "CropMask",
+    "inputs": {
+      "mask": [
+        "8",
+        0
+      ],
+      "x": 150,
+      "y": 310,
+      "width": 220,
+      "height": 85
+    }
+  },
+  "101": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "100",
+        0
+      ],
+      "left": 20,
+      "top": 20,
+      "right": 20,
+      "bottom": 20
+    }
+  },
+  "102": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ],
+      "width": 220,
+      "height": 85,
+      "x": 150,
+      "y": 395
+    }
+  },
+  "103": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "102",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 220,
+      "height": 85,
+      "crop": "disabled"
+    }
+  },
+  "104": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "4",
+        0
+      ],
+      "source": [
+        "103",
+        0
+      ],
+      "x": 150,
+      "y": 310,
+      "resize_source": false,
+      "mask": [
+        "101",
+        0
+      ]
+    }
+  },
+  "105": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_stage3_back_fabric_patch_r2_v1",
+      "images": [
+        "104",
+        0
+      ]
+    }
+  },
+  "110": {
+    "class_type": "CropMask",
+    "inputs": {
+      "mask": [
+        "8",
+        0
+      ],
+      "x": 160,
+      "y": 315,
+      "width": 200,
+      "height": 80
+    }
+  },
+  "111": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "110",
+        0
+      ],
+      "left": 18,
+      "top": 18,
+      "right": 18,
+      "bottom": 18
+    }
+  },
+  "112": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ],
+      "width": 200,
+      "height": 80,
+      "x": 160,
+      "y": 410
+    }
+  },
+  "113": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "112",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 200,
+      "height": 80,
+      "crop": "disabled"
+    }
+  },
+  "114": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "4",
+        0
+      ],
+      "source": [
+        "113",
+        0
+      ],
+      "x": 160,
+      "y": 315,
+      "resize_source": false,
+      "mask": [
+        "111",
+        0
+      ]
+    }
+  },
+  "115": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_stage3_back_fabric_patch_r2_v2",
+      "images": [
+        "114",
+        0
+      ]
+    }
+  },
+  "120": {
+    "class_type": "CropMask",
+    "inputs": {
+      "mask": [
+        "8",
+        0
+      ],
+      "x": 170,
+      "y": 305,
+      "width": 180,
+      "height": 100
+    }
+  },
+  "121": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "120",
+        0
+      ],
+      "left": 22,
+      "top": 22,
+      "right": 22,
+      "bottom": 22
+    }
+  },
+  "122": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ],
+      "width": 180,
+      "height": 100,
+      "x": 170,
+      "y": 385
+    }
+  },
+  "123": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "122",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 180,
+      "height": 100,
+      "crop": "disabled"
+    }
+  },
+  "124": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "4",
+        0
+      ],
+      "source": [
+        "123",
+        0
+      ],
+      "x": 170,
+      "y": 305,
+      "resize_source": false,
+      "mask": [
+        "121",
+        0
+      ]
+    }
+  },
+  "125": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_stage3_back_fabric_patch_r2_v3",
+      "images": [
+        "124",
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "3": {
+    "class_type": "KSampler",
+    "inputs": {
+      "cfg": 7,
+      "denoise": 1,
+      "latent_image": ["5", 0],
+      "model": ["10", 0],
+      "negative": ["7", 0],
+      "positive": ["6", 0],
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "seed": 12345,
+      "steps": 30
+    }
+  },
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Realistic_Vision_V6.0_NV_B1_fp16.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "batch_size": 1,
+      "height": 768,
+      "width": 512
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["4", 1],
+      "text": "cinematic character reference, front view full body character portrait, adult male, same person as reference, standing straight, arms at sides, looking at camera, soft studio lighting, photorealistic skin texture, detailed face, sharp focus, 8K, film grain, natural skin pores, professional color grading"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["4", 1],
+      "text": "nsfw, nude, naked, topless, exposed, erotic, low quality, blurry, deformed, extra limbs, bad anatomy, watermark, text, logo, cartoon, anime, illustration, painting, sketch, drawing, 3D render"
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": ["3", 0],
+      "vae": ["4", 2]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "HermesAgent/char_front_test",
+      "images": ["8", 0]
+    }
+  },
+  "10": {
+    "class_type": "IPAdapterAdvanced",
+    "inputs": {
+      "add_noise": true,
+      "cfg_intensity": 1,
+      "clip_vision": ["12", 0],
+      "embeds_scaling": "V only",
+      "end_at": 1,
+      "image": ["11", 0],
+      "ipadapter": ["14", 0],
+      "model": ["4", 0],
+      "noise_type": "masked",
+      "start_at": 0,
+      "weight": 1,
+      "weight_type": "standard"
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "reference_char.png"
+    }
+  },
+  "12": {
+    "class_type": "CLIPVisionLoader",
+    "inputs": {
+      "clip_name": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors"
+    }
+  },
+  "14": {
+    "class_type": "IPAdapterModelLoader",
+    "inputs": {
+      "ipadapter_file": "ip-adapter_sd15.safetensors"
+    }
+  }
+}

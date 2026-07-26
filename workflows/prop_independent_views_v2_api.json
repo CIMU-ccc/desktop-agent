@@ -1,0 +1,217 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Deliberate_v2.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "desktop_agent_prop_pocket_watch_anchor_v2.png"
+    }
+  },
+  "3": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "2",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_independent_v2_front"
+    }
+  },
+  "4": {
+    "class_type": "CLIPVisionLoader",
+    "inputs": {
+      "clip_name": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "IPAdapterModelLoader",
+    "inputs": {
+      "ipadapter_file": "ip-adapter-plus_sd15.safetensors"
+    }
+  },
+  "6": {
+    "class_type": "IPAdapterAdvanced",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "ipadapter": [
+        "5",
+        0
+      ],
+      "image": [
+        "2",
+        0
+      ],
+      "weight": 0.38,
+      "weight_type": "style transfer precise",
+      "combine_embeds": "average",
+      "start_at": 0,
+      "end_at": 0.55,
+      "embeds_scaling": "V only",
+      "clip_vision": [
+        "4",
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "nsfw, nude, naked, topless, lingerie, underwear, erotic, pornographic, person, people, woman, man, girl, boy, child, face, body, skin, human, human model, hand, wrist, fashion photo, cropped object, object touching frame, macro close-up, top-down, overhead, three-quarter view, diagonal camera, disassembled parts, exploded view, multiple objects, duplicate object, text, logo, watermark, person, people, woman, man, face, body, skin, hand, wrist, modern wristwatch, smartwatch, phone, multiple objects, text, logo, brand, watermark, top-down, overhead, three-quarter view, anime, cartoon, illustration, plastic, low quality, blurry"
+    }
+  },
+  "20": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 640,
+      "height": 640,
+      "batch_size": 1
+    }
+  },
+  "21": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(object-only commercial catalog photograph:1.5), (one complete isolated inanimate prop:1.5), (no people and no living beings:1.5), (strict 90-degree left side orthographic product view:1.6), (true thin side profile and case thickness clearly visible:1.5), front dial is edge-on and not readable, camera exactly perpendicular to the object side at mid-height, entire object and all attached parts fully inside frame with generous margin, single closed assembled object, centered composition, plain seamless warm gray studio background, soft even product lighting, one antique brass pocket watch, round wide case, fixed crown and oval bow at twelve o clock, muted oxidized brass, subtle worn edges, realistic metal roughness, photorealistic product reference, low saturation, no people, preserve the same round wide case proportions crown oval bow aged brass material edge wear and ornamental construction"
+    }
+  },
+  "22": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "positive": [
+        "21",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "latent_image": [
+        "20",
+        0
+      ],
+      "seed": 2026071721,
+      "steps": 30,
+      "cfg": 6.2,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 1
+    }
+  },
+  "23": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "22",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "24": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "23",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_independent_v2_side"
+    }
+  },
+  "30": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 640,
+      "height": 640,
+      "batch_size": 1
+    }
+  },
+  "31": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(object-only commercial catalog photograph:1.5), (one complete isolated inanimate prop:1.5), (no people and no living beings:1.5), (strict 180-degree back orthographic product view:1.6), (complete rear construction clearly visible:1.5), front dial is fully hidden, camera exactly perpendicular to the object rear at mid-height, entire object and all attached parts fully inside frame with generous margin, single closed assembled object, centered composition, plain seamless warm gray studio background, soft even product lighting, one antique brass pocket watch, round wide case, fixed crown and oval bow at twelve o clock, muted oxidized brass, subtle worn edges, realistic metal roughness, photorealistic product reference, low saturation, no people, preserve the same round wide case proportions crown oval bow aged brass material edge wear and ornamental construction"
+    }
+  },
+  "32": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "positive": [
+        "31",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "latent_image": [
+        "30",
+        0
+      ],
+      "seed": 2026176450,
+      "steps": 30,
+      "cfg": 6.2,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 1
+    }
+  },
+  "33": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "32",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "34": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "33",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_independent_v2_back"
+    }
+  }
+}

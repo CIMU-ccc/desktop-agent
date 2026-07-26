@@ -1,0 +1,45 @@
+{
+  "owner": "character",
+  "stage": "side_back_turnaround",
+  "status": "pending",
+  "dependsOn": {
+    "identity": "E:/ComfyUI/input/character_identity_approved_v1.png",
+    "frontBody": "E:/ComfyUI/input/character_front_full_body_approved_v1.png"
+  },
+  "isolation": {
+    "sideAndBackAreIndependent": true,
+    "sideOutputMayFeedBack": false,
+    "backOutputMayFeedSide": false,
+    "sharedInputs": ["approved identity", "approved front body", "frozen style bible"],
+    "foreignAgentDataAllowed": false
+  },
+  "side": {
+    "preferredSource": "E:/ComfyUI/input/character_turnaround_source.png",
+    "method": "优先裁取当前项目人物圣经中的批准侧面作为身体底板；只有身份或结构不合格时才启用ComfyUI局部修复",
+    "facePolicy": "侧脸可读取批准身份基准；禁止ReActor覆盖整头",
+    "backgroundRemoval": "身份、角度和肢体通过后由Photoshop仅做抠图"
+  },
+  "back": {
+    "method": "OpenPose锁定严格背面姿态，批准正面图仅作为体型与服装锚点；背面禁止人脸融合",
+    "identityEvidence": ["发型后部轮廓", "头身比", "肩宽", "体型", "服装结构"],
+    "backgroundRemoval": "角度、服装和肢体通过后由Photoshop仅做抠图"
+  },
+  "execution": {
+    "comfyConcurrency": 1,
+    "reason": "RTX 3050 Laptop 4GB显存，侧面与背面并行会增加显存溢出和降级风险",
+    "maxAttemptsPerView": 3,
+    "manualTakeoverAfterFailures": 3
+  },
+  "gates": {
+    "perViewThreshold": 85,
+    "sideMetrics": ["identity_preservation", "side_view_accuracy", "anatomy_quality", "wardrobe_continuity", "transparent_background_quality"],
+    "backMetrics": ["back_view_accuracy", "body_proportion_continuity", "wardrobe_back_consistency", "anatomy_quality", "transparent_background_quality"],
+    "jointMetrics": ["front_side_back_style", "body_proportion_consistency", "wardrobe_consistency", "hair_silhouette_consistency"],
+    "allRequired": true
+  },
+  "delivery": {
+    "approvedOnly": true,
+    "separatePassedAndFailed": true,
+    "formats": ["PNG with alpha", "PSD mask source", "critic JSON"]
+  }
+}

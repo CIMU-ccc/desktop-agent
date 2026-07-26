@@ -1,0 +1,105 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Realistic_Vision_V6.0_NV_B1_fp16.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "desktop_agent_scene_sc05_layout_anchor_v3.png"
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(RAW photorealistic wide office interior:1.4), (many orderly rows of complete computer workstations:1.35), subtle abstract blue waveform UI visible on black workstation monitors, no text, two tall glass server cabinets at the rear with visible hardware and small blue status lights, preserve the existing wide room layout, circulation aisle and deep perspective, all desks contained inside frame, near-future China, credible enterprise interior, real glass metal wood and painted wall textures, low-saturation gray-blue and warm-gray palette, directional soft daylight, cinematic live-action production still, no people"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(people:1.6), (person:1.6), (human figure:1.6), (silhouette:1.5), (face:1.5), human reflection, portrait, close-up, crowd, staff, customer, mannequin, cyberpunk neon, saturated magenta, saturated cyan, fantasy spaceship, nightclub, arcade, illegible text, readable text, Chinese characters, letters, numbers, logo, brand, watermark, signature, split screen, collage, multiple panels, fisheye, dutch angle, shallow depth of field, cropped room, lowres, blurry, noisy, oversharpened, plastic materials, warped architecture, duplicated furniture, cgi, 3d render, illustration, concept art, game engine, cartoon, anime, cel shading, plastic surfaces, green lights, cropped desk, cropped monitor, object touching frame"
+    }
+  },
+  "5": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "2",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "6": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "3",
+        0
+      ],
+      "negative": [
+        "4",
+        0
+      ],
+      "latent_image": [
+        "5",
+        0
+      ],
+      "seed": 18427563,
+      "steps": 30,
+      "cfg": 6.2,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.32
+    }
+  },
+  "7": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "6",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "8": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "7",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/SceneCalibration/SC05_v5_final"
+    }
+  }
+}

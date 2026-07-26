@@ -1,0 +1,269 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Realistic_Vision_V6.0_NV_B1_fp16.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(anime:1.5), (cartoon:1.5), (2d illustration:1.5), (cel shading:1.5), digital painting, concept art, game asset, 3d render, cgi, plastic toy, low poly, flat shading, outline, ink drawing, graphic edges, people, person, hands, wall clock, watch dial, clock hand, sunburst, radial lines, text, logo, watermark, multiple objects, dramatic perspective, vertical barrel, upright cylinder, tube shape, elongated vertical body, body ribbing, corrugated case, wavy case edge, decorative side grooves, cracked wall, wallpaper texture, concrete wall, stained background"
+    }
+  },
+  "3": {
+    "class_type": "ControlNetLoader",
+    "inputs": {
+      "control_net_name": "control_v11p_sd15_canny_fp16.safetensors"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_side_horizontal_base_v1.png"
+    }
+  },
+  "11": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "10",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "12": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_side_horizontal_canny_v1.png"
+    }
+  },
+  "13": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(uncropped DSLR product photograph of a real physical antique object:1.8), (authentic camera-captured aged brass surface:1.65), (subtle sensor grain, lens response and natural metal micro-reflections:1.45), one complete closed-lid antique brass pocket-watch case, clean uniform warm gray seamless studio sweep, large diffuse softbox photographed with a 50mm lens at f8 and ISO 100, real studio product photography, not a render, strict side thickness elevation of the same round case laid horizontally, one long thin horizontal capsule whose width equals the front case diameter and whose height is only the physical case thickness, small ribbed winding crown, short connector and narrow bow attached at the right end, clean smooth case edge, no front face visible"
+    }
+  },
+  "14": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": [
+        "13",
+        0
+      ],
+      "negative": [
+        "2",
+        0
+      ],
+      "control_net": [
+        "3",
+        0
+      ],
+      "image": [
+        "12",
+        0
+      ],
+      "strength": 0.42,
+      "start_percent": 0,
+      "end_percent": 0.38,
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "15": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "14",
+        0
+      ],
+      "negative": [
+        "14",
+        1
+      ],
+      "latent_image": [
+        "11",
+        0
+      ],
+      "seed": 2026071841,
+      "steps": 26,
+      "cfg": 4.7,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.31
+    }
+  },
+  "16": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "15",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "17": {
+    "class_type": "LoadImageMask",
+    "inputs": {
+      "image": "prop_planar_round_side_horizontal_mask_v1.png",
+      "channel": "red"
+    }
+  },
+  "18": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "17",
+        0
+      ],
+      "left": 5,
+      "top": 5,
+      "right": 5,
+      "bottom": 5
+    }
+  },
+  "19": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "16",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "20": {
+    "class_type": "SetLatentNoiseMask",
+    "inputs": {
+      "samples": [
+        "19",
+        0
+      ],
+      "mask": [
+        "18",
+        0
+      ]
+    }
+  },
+  "21": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(uncropped DSLR product photograph of a real physical antique object:1.8), (authentic camera-captured aged brass surface:1.65), (subtle sensor grain, lens response and natural metal micro-reflections:1.45), one complete closed-lid antique brass pocket-watch case, clean uniform warm gray seamless studio sweep, large diffuse softbox photographed with a 50mm lens at f8 and ISO 100, real studio product photography, not a render, macro product-photography material pass on the horizontal case edge only, preserve the exact long thin horizontal silhouette and right-side hardware, irregular brown oxidation, random non-directional brass microtexture and naturally abraded rim, no grooves, ribs, facets or waves on the body"
+    }
+  },
+  "22": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "21",
+        0
+      ],
+      "negative": [
+        "2",
+        0
+      ],
+      "latent_image": [
+        "20",
+        0
+      ],
+      "seed": 2026071842,
+      "steps": 26,
+      "cfg": 4.6,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.34
+    }
+  },
+  "23": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "22",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "24": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "16",
+        0
+      ],
+      "source": [
+        "23",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "mask": [
+        "18",
+        0
+      ]
+    }
+  },
+  "25": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "24",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/photoreal_side_horizontal_v1"
+    }
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Deliberate_v2.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "desktop_agent_prop_pocket_watch_anchor_v2.png"
+    }
+  },
+  "3": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "2",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_guided_v3_front"
+    }
+  },
+  "4": {
+    "class_type": "CLIPVisionLoader",
+    "inputs": {
+      "clip_name": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "IPAdapterModelLoader",
+    "inputs": {
+      "ipadapter_file": "ip-adapter-plus_sd15.safetensors"
+    }
+  },
+  "6": {
+    "class_type": "IPAdapterAdvanced",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "ipadapter": [
+        "5",
+        0
+      ],
+      "image": [
+        "2",
+        0
+      ],
+      "weight": 0.48,
+      "weight_type": "style transfer precise",
+      "combine_embeds": "average",
+      "start_at": 0,
+      "end_at": 0.7,
+      "embeds_scaling": "V only",
+      "clip_vision": [
+        "4",
+        0
+      ]
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "nsfw, nude, naked, topless, lingerie, underwear, erotic, pornographic, person, people, woman, man, girl, boy, child, face, body, skin, human, human model, hand, wrist, fashion photo, wall clock, large clock, mounted clock, clock on wall, building clock, cropped object, object touching frame, macro close-up, top-down, overhead, three-quarter view, diagonal camera, disassembled parts, exploded view, multiple objects, duplicate object, text, logo, watermark, person, people, woman, man, face, body, skin, hand, wrist, wall clock, mounted clock, large clock, building clock, modern wristwatch, smartwatch, phone, multiple objects, text, logo, brand, watermark, top-down, overhead, three-quarter view, anime, cartoon, illustration, plastic, low quality, blurry"
+    }
+  },
+  "8": {
+    "class_type": "ControlNetLoader",
+    "inputs": {
+      "control_net_name": "control_v11p_sd15_canny_fp16.safetensors"
+    }
+  },
+  "20": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_side_canny_v1.png"
+    }
+  },
+  "21": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(object-only commercial catalog photograph:1.5), (one complete isolated inanimate prop:1.5), (no people and no living beings:1.5), (strict 90-degree left side orthographic product view:1.7), (true thin side profile and pocket-watch case thickness clearly visible:1.6), (small handheld five-centimeter pocket watch:1.4), front dial edge-on and not readable, crown and hanging bow visible at the top, entire object and all attached parts fully inside frame with generous margin, centered composition, plain seamless warm gray studio background, soft even product lighting, one small handheld antique brass pocket watch, round wide case, fixed crown and circular hanging bow at twelve o clock, muted oxidized brass, gray ornate dial with radial golden hour motifs, subtle worn edges, realistic metal roughness, photorealistic product reference, low saturation, no people, preserve the same round wide case proportions crown circular bow aged brass material edge wear and ornamental construction"
+    }
+  },
+  "22": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": [
+        "21",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "control_net": [
+        "8",
+        0
+      ],
+      "image": [
+        "20",
+        0
+      ],
+      "strength": 1.1,
+      "start_percent": 0,
+      "end_percent": 0.82,
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "23": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 640,
+      "height": 640,
+      "batch_size": 1
+    }
+  },
+  "24": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "positive": [
+        "22",
+        0
+      ],
+      "negative": [
+        "22",
+        1
+      ],
+      "latent_image": [
+        "23",
+        0
+      ],
+      "seed": 2026071731,
+      "steps": 30,
+      "cfg": 6.2,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 1
+    }
+  },
+  "25": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "24",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "26": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "25",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_guided_v3_side"
+    }
+  },
+  "40": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_back_canny_v1.png"
+    }
+  },
+  "41": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "(object-only commercial catalog photograph:1.5), (one complete isolated inanimate prop:1.5), (no people and no living beings:1.5), (strict 180-degree back orthographic product view:1.7), (complete circular pocket-watch rear caseback clearly visible:1.6), (small handheld five-centimeter pocket watch:1.4), front dial fully hidden, crown and hanging bow visible at the top, entire object and all attached parts fully inside frame with generous margin, centered composition, plain seamless warm gray studio background, soft even product lighting, one small handheld antique brass pocket watch, round wide case, fixed crown and circular hanging bow at twelve o clock, muted oxidized brass, gray ornate dial with radial golden hour motifs, subtle worn edges, realistic metal roughness, photorealistic product reference, low saturation, no people, preserve the same round wide case proportions crown circular bow aged brass material edge wear and ornamental construction"
+    }
+  },
+  "42": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": [
+        "41",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "control_net": [
+        "8",
+        0
+      ],
+      "image": [
+        "40",
+        0
+      ],
+      "strength": 1.05,
+      "start_percent": 0,
+      "end_percent": 0.82,
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "43": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 640,
+      "height": 640,
+      "batch_size": 1
+    }
+  },
+  "44": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "positive": [
+        "42",
+        0
+      ],
+      "negative": [
+        "42",
+        1
+      ],
+      "latent_image": [
+        "43",
+        0
+      ],
+      "seed": 2026176460,
+      "steps": 30,
+      "cfg": 6.2,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 1
+    }
+  },
+  "45": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "44",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "46": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "45",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_guided_v3_back"
+    }
+  }
+}

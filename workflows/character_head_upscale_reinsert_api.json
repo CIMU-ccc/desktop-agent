@@ -1,0 +1,117 @@
+{
+  "4": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "character_front_body_base.png"
+    }
+  },
+  "5": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1536,
+      "height": 2560,
+      "crop": "disabled"
+    }
+  },
+  "6": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ],
+      "width": 270,
+      "height": 270,
+      "x": 285,
+      "y": 45
+    }
+  },
+  "7": {
+    "class_type": "UpscaleModelLoader",
+    "inputs": {
+      "model_name": "4x-UltraSharp.pth"
+    }
+  },
+  "8": {
+    "class_type": "ImageUpscaleWithModel",
+    "inputs": {
+      "upscale_model": [
+        "7",
+        0
+      ],
+      "image": [
+        "6",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "8",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 540,
+      "height": 540,
+      "crop": "disabled"
+    }
+  },
+  "10": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 1,
+      "width": 540,
+      "height": 540
+    }
+  },
+  "11": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "10",
+        0
+      ],
+      "left": 64,
+      "top": 64,
+      "right": 64,
+      "bottom": 64
+    }
+  },
+  "12": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "5",
+        0
+      ],
+      "source": [
+        "9",
+        0
+      ],
+      "x": 570,
+      "y": 90,
+      "resize_source": false,
+      "mask": [
+        "11",
+        0
+      ]
+    }
+  },
+  "13": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_head_upscale_reinsert",
+      "images": [
+        "12",
+        0
+      ]
+    }
+  }
+}

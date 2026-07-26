@@ -1,0 +1,692 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Realistic_Vision_V6.0_NV_B1_fp16.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "character_stage3_back_boot_v20_source.png"
+    }
+  },
+  "3": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "x": 150,
+      "y": 700,
+      "width": 260,
+      "height": 190
+    }
+  },
+  "4": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "3",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 704,
+      "height": 512,
+      "crop": "disabled"
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "high-detail photorealistic catalog repair of two matching male combat boots, strict centered 180-degree rear orthographic view, both reinforced heel counters face the camera, broad square ankle-height matte black military boot shafts below straight black trouser cuffs, wide reinforced padded rear heel counters, clean uninterrupted rear leather panels, very thick continuous layered charcoal rubber lug outsoles, visible midsole rim and coarse bottom tread, outsoles project beyond both sides of each upper and form wide stable footprints, same flat outsole thickness across each boot with no separate heel, equal left and right construction, realistic leather grain, natural ground contact, preserve exact rear stance, leg spacing, trouser cuffs and existing outer silhouette"
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "front view, three-quarter view, side view, visible front laces, tongue, toe boxes facing camera, zipper, zipper pull, vertical zipper seam, dangling tabs, straps, buckles, decorative hardware, thin sole, flat thin sole, white stripe, bright stripe, separate heel, block heel, high heel, platform heel, dress boot, Chelsea boot, loafer, sneaker, narrow feminine shaft, mismatched pair, fused feet, black blob, melted rubber, floating feet, changed trousers, changed coat, blur, illustration, text, logo"
+    }
+  },
+  "7": {
+    "class_type": "CropMask",
+    "inputs": {
+      "mask": [
+        "2",
+        1
+      ],
+      "x": 150,
+      "y": 700,
+      "width": 260,
+      "height": 190
+    }
+  },
+  "8": {
+    "class_type": "InvertMask",
+    "inputs": {
+      "mask": [
+        "7",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "MaskToImage",
+    "inputs": {
+      "mask": [
+        "8",
+        0
+      ]
+    }
+  },
+  "10": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "9",
+        0
+      ],
+      "upscale_method": "bilinear",
+      "width": 704,
+      "height": 512,
+      "crop": "disabled"
+    }
+  },
+  "11": {
+    "class_type": "ImageToMask",
+    "inputs": {
+      "image": [
+        "10",
+        0
+      ],
+      "channel": "red"
+    }
+  },
+  "12": {
+    "class_type": "GrowMask",
+    "inputs": {
+      "mask": [
+        "11",
+        0
+      ],
+      "expand": 10,
+      "tapered_corners": true
+    }
+  },
+  "13": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0,
+      "width": 704,
+      "height": 512
+    }
+  },
+  "14": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 1,
+      "width": 704,
+      "height": 362
+    }
+  },
+  "15": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "14",
+        0
+      ],
+      "left": 8,
+      "top": 24,
+      "right": 8,
+      "bottom": 3
+    }
+  },
+  "16": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "13",
+        0
+      ],
+      "source": [
+        "15",
+        0
+      ],
+      "x": 0,
+      "y": 150,
+      "operation": "add"
+    }
+  },
+  "17": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "12",
+        0
+      ],
+      "source": [
+        "16",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "operation": "multiply"
+    }
+  },
+  "18": {
+    "class_type": "InpaintModelConditioning",
+    "inputs": {
+      "positive": [
+        "5",
+        0
+      ],
+      "negative": [
+        "6",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "pixels": [
+        "4",
+        0
+      ],
+      "mask": [
+        "17",
+        0
+      ],
+      "noise_mask": true
+    }
+  },
+  "19": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "character_front_full_body_approved_v1.png"
+    }
+  },
+  "20": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "image": [
+        "19",
+        0
+      ],
+      "x": 270,
+      "y": 1000,
+      "width": 340,
+      "height": 220
+    }
+  },
+  "21": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "20",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 512,
+      "height": 328,
+      "crop": "disabled"
+    }
+  },
+  "22": {
+    "class_type": "ImagePadForOutpaint",
+    "inputs": {
+      "image": [
+        "21",
+        0
+      ],
+      "left": 0,
+      "top": 92,
+      "right": 0,
+      "bottom": 92,
+      "feathering": 0
+    }
+  },
+  "23": {
+    "class_type": "CLIPVisionLoader",
+    "inputs": {
+      "clip_name": "CLIP-ViT-H.safetensors"
+    }
+  },
+  "24": {
+    "class_type": "IPAdapterModelLoader",
+    "inputs": {
+      "ipadapter_file": "ip-adapter-plus_sd15.safetensors"
+    }
+  },
+  "25": {
+    "class_type": "IPAdapterAdvanced",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "ipadapter": [
+        "24",
+        0
+      ],
+      "image": [
+        "22",
+        0
+      ],
+      "clip_vision": [
+        "23",
+        0
+      ],
+      "weight": 0.22,
+      "weight_type": "style transfer precise",
+      "combine_embeds": "average",
+      "start_at": 0,
+      "end_at": 0.38,
+      "embeds_scaling": "V only"
+    }
+  },
+  "26": {
+    "class_type": "CannyEdgePreprocessor",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ],
+      "low_threshold": 100,
+      "high_threshold": 210,
+      "resolution": 704
+    }
+  },
+  "27": {
+    "class_type": "ControlNetLoader",
+    "inputs": {
+      "control_net_name": "control_v11p_sd15_canny_fp16.safetensors"
+    }
+  },
+  "28": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": [
+        "18",
+        0
+      ],
+      "negative": [
+        "18",
+        1
+      ],
+      "control_net": [
+        "27",
+        0
+      ],
+      "image": [
+        "26",
+        0
+      ],
+      "strength": 0.36,
+      "start_percent": 0,
+      "end_percent": 0.42,
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "29": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 0,
+      "width": 260,
+      "height": 190
+    }
+  },
+  "30": {
+    "class_type": "SolidMask",
+    "inputs": {
+      "value": 1,
+      "width": 260,
+      "height": 140
+    }
+  },
+  "31": {
+    "class_type": "FeatherMask",
+    "inputs": {
+      "mask": [
+        "30",
+        0
+      ],
+      "left": 3,
+      "top": 9,
+      "right": 3,
+      "bottom": 2
+    }
+  },
+  "32": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "29",
+        0
+      ],
+      "source": [
+        "31",
+        0
+      ],
+      "x": 0,
+      "y": 50,
+      "operation": "add"
+    }
+  },
+  "33": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "destination": [
+        "8",
+        0
+      ],
+      "source": [
+        "32",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "operation": "multiply"
+    }
+  },
+  "100": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "25",
+        0
+      ],
+      "positive": [
+        "28",
+        0
+      ],
+      "negative": [
+        "28",
+        1
+      ],
+      "latent_image": [
+        "18",
+        2
+      ],
+      "seed": 154713067,
+      "steps": 48,
+      "cfg": 4.7,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.42
+    }
+  },
+  "101": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "100",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "102": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "101",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 260,
+      "height": 190,
+      "crop": "disabled"
+    }
+  },
+  "103": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "2",
+        0
+      ],
+      "source": [
+        "102",
+        0
+      ],
+      "x": 150,
+      "y": 700,
+      "resize_source": false,
+      "mask": [
+        "33",
+        0
+      ]
+    }
+  },
+  "104": {
+    "class_type": "JoinImageWithAlpha",
+    "inputs": {
+      "image": [
+        "103",
+        0
+      ],
+      "alpha": [
+        "2",
+        1
+      ]
+    }
+  },
+  "105": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_stage3_back_boot_v20_d042",
+      "images": [
+        "104",
+        0
+      ]
+    }
+  },
+  "110": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "25",
+        0
+      ],
+      "positive": [
+        "28",
+        0
+      ],
+      "negative": [
+        "28",
+        1
+      ],
+      "latent_image": [
+        "18",
+        2
+      ],
+      "seed": 154817796,
+      "steps": 48,
+      "cfg": 4.7,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.5
+    }
+  },
+  "111": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "110",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "112": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "111",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 260,
+      "height": 190,
+      "crop": "disabled"
+    }
+  },
+  "113": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "2",
+        0
+      ],
+      "source": [
+        "112",
+        0
+      ],
+      "x": 150,
+      "y": 700,
+      "resize_source": false,
+      "mask": [
+        "33",
+        0
+      ]
+    }
+  },
+  "114": {
+    "class_type": "JoinImageWithAlpha",
+    "inputs": {
+      "image": [
+        "113",
+        0
+      ],
+      "alpha": [
+        "2",
+        1
+      ]
+    }
+  },
+  "115": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_stage3_back_boot_v20_d05",
+      "images": [
+        "114",
+        0
+      ]
+    }
+  },
+  "120": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "25",
+        0
+      ],
+      "positive": [
+        "28",
+        0
+      ],
+      "negative": [
+        "28",
+        1
+      ],
+      "latent_image": [
+        "18",
+        2
+      ],
+      "seed": 154922525,
+      "steps": 48,
+      "cfg": 4.7,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.58
+    }
+  },
+  "121": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "120",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "122": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "121",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 260,
+      "height": 190,
+      "crop": "disabled"
+    }
+  },
+  "123": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "2",
+        0
+      ],
+      "source": [
+        "122",
+        0
+      ],
+      "x": 150,
+      "y": 700,
+      "resize_source": false,
+      "mask": [
+        "33",
+        0
+      ]
+    }
+  },
+  "124": {
+    "class_type": "JoinImageWithAlpha",
+    "inputs": {
+      "image": [
+        "123",
+        0
+      ],
+      "alpha": [
+        "2",
+        1
+      ]
+    }
+  },
+  "125": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_stage3_back_boot_v20_d058",
+      "images": [
+        "124",
+        0
+      ]
+    }
+  }
+}

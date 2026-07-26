@@ -1,0 +1,176 @@
+{
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_photoreal_v3_front_input.png"
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_front_base_v5.png"
+    }
+  },
+  "12": {
+    "class_type": "ColorTransfer",
+    "inputs": {
+      "image_target": [
+        "10",
+        0
+      ],
+      "image_ref": [
+        "11",
+        0
+      ],
+      "method": "reinhard_lab",
+      "source_stats": "per_frame",
+      "strength": 0.3
+    }
+  },
+  "13": {
+    "class_type": "AdjustContrast",
+    "inputs": {
+      "images": [
+        "12",
+        0
+      ],
+      "factor": 0.94
+    }
+  },
+  "14": {
+    "class_type": "AdjustBrightness",
+    "inputs": {
+      "images": [
+        "13",
+        0
+      ],
+      "factor": 0.99
+    }
+  },
+  "15": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "14",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_photoreal_v4_front"
+    }
+  },
+  "20": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_photoreal_v3_side_input.png"
+    }
+  },
+  "21": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_side_base_v5.png"
+    }
+  },
+  "22": {
+    "class_type": "ColorTransfer",
+    "inputs": {
+      "image_target": [
+        "20",
+        0
+      ],
+      "image_ref": [
+        "21",
+        0
+      ],
+      "method": "reinhard_lab",
+      "source_stats": "per_frame",
+      "strength": 0.3
+    }
+  },
+  "23": {
+    "class_type": "AdjustContrast",
+    "inputs": {
+      "images": [
+        "22",
+        0
+      ],
+      "factor": 0.94
+    }
+  },
+  "24": {
+    "class_type": "AdjustBrightness",
+    "inputs": {
+      "images": [
+        "23",
+        0
+      ],
+      "factor": 0.99
+    }
+  },
+  "25": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "24",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_photoreal_v4_side"
+    }
+  },
+  "30": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_photoreal_v3_back_input.png"
+    }
+  },
+  "31": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "prop_planar_round_back_base_v5.png"
+    }
+  },
+  "32": {
+    "class_type": "ColorTransfer",
+    "inputs": {
+      "image_target": [
+        "30",
+        0
+      ],
+      "image_ref": [
+        "31",
+        0
+      ],
+      "method": "reinhard_lab",
+      "source_stats": "per_frame",
+      "strength": 0.3
+    }
+  },
+  "33": {
+    "class_type": "AdjustContrast",
+    "inputs": {
+      "images": [
+        "32",
+        0
+      ],
+      "factor": 0.94
+    }
+  },
+  "34": {
+    "class_type": "AdjustBrightness",
+    "inputs": {
+      "images": [
+        "33",
+        0
+      ],
+      "factor": 0.99
+    }
+  },
+  "35": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "34",
+        0
+      ],
+      "filename_prefix": "DesktopAgent/PropCalibration/pocket_watch_photoreal_v4_back"
+    }
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Realistic_Vision_V6.0_NV_B1_fp16.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "DesktopAgent/side_hair_repair_live/approved_side_54e6b145bc8e332b.png"
+    }
+  },
+  "6": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "DesktopAgent/side_hair_repair_live/approved_front_31523735c8255f91.png"
+    }
+  },
+  "7": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "image": [
+        "6",
+        0
+      ],
+      "width": 256,
+      "height": 256,
+      "x": 258,
+      "y": 70
+    }
+  },
+  "8": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "7",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 512,
+      "height": 512,
+      "crop": "disabled"
+    }
+  },
+  "9": {
+    "class_type": "PrepImageForClipVision",
+    "inputs": {
+      "image": [
+        "8",
+        0
+      ],
+      "interpolation": "LANCZOS",
+      "crop_position": "center",
+      "sharpening": 0
+    }
+  },
+  "10": {
+    "class_type": "CLIPVisionLoader",
+    "inputs": {
+      "clip_name": "CLIP-ViT-H.safetensors"
+    }
+  },
+  "11": {
+    "class_type": "IPAdapterModelLoader",
+    "inputs": {
+      "ipadapter_file": "ip-adapter-plus_sd15.safetensors"
+    }
+  },
+  "12": {
+    "class_type": "LoadImageMask",
+    "inputs": {
+      "image": "DesktopAgent/side_hair_repair_live/approved_hair_mask_f8ede7ae3dd155e2.png",
+      "channel": "red"
+    }
+  },
+  "13": {
+    "class_type": "CropMask",
+    "inputs": {
+      "mask": [
+        "12",
+        0
+      ],
+      "x": 224,
+      "y": 48,
+      "width": 256,
+      "height": 256
+    }
+  },
+  "14": {
+    "class_type": "MaskToImage",
+    "inputs": {
+      "mask": [
+        "13",
+        0
+      ]
+    }
+  },
+  "15": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "14",
+        0
+      ],
+      "upscale_method": "nearest-exact",
+      "width": 512,
+      "height": 512,
+      "crop": "disabled"
+    }
+  },
+  "16": {
+    "class_type": "ImageToMask",
+    "inputs": {
+      "image": [
+        "15",
+        0
+      ],
+      "channel": "red"
+    }
+  },
+  "17": {
+    "class_type": "ImageCrop",
+    "inputs": {
+      "image": [
+        "5",
+        0
+      ],
+      "width": 256,
+      "height": 256,
+      "x": 224,
+      "y": 48
+    }
+  },
+  "18": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "17",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 512,
+      "height": 512,
+      "crop": "disabled"
+    }
+  },
+  "19": {
+    "class_type": "IPAdapterAdvanced",
+    "inputs": {
+      "model": [
+        "4",
+        0
+      ],
+      "ipadapter": [
+        "11",
+        0
+      ],
+      "image": [
+        "9",
+        0
+      ],
+      "clip_vision": [
+        "10",
+        0
+      ],
+      "weight": 0.5,
+      "weight_type": "style transfer precise",
+      "combine_embeds": "average",
+      "start_at": 0,
+      "end_at": 0.55,
+      "embeds_scaling": "V only",
+      "attn_mask": [
+        "16",
+        0
+      ]
+    }
+  },
+  "20": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "text": "same exact approved side-profile adult Chinese man, same short layered black hairstyle as the approved front reference, controlled low-to-medium compact crown volume close to the skull, top hair follows the skull with no upward tufts, side-swept fringe lies close to the forehead and flows forward-downward consistently with the approved front, separated fine textured strands, photorealistic, preserve exact face, ear device, neck, collar, body, wardrobe, pose and transparency"
+    }
+  },
+  "21": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "4",
+        1
+      ],
+      "text": "changed face, changed ear, changed ear device, changed neck, changed collar, puffy upright crown, bouffant, spiky vertical crown, bowl cut, helmet hair, long hair, duplicate head, changed body, changed clothes, changed pose, patch edge, blur, text, anime"
+    }
+  },
+  "22": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "18",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ]
+    }
+  },
+  "23": {
+    "class_type": "MaskToImage",
+    "inputs": {
+      "mask": [
+        "16",
+        0
+      ]
+    }
+  },
+  "24": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "23",
+        0
+      ],
+      "upscale_method": "nearest-exact",
+      "width": 256,
+      "height": 256,
+      "crop": "disabled"
+    }
+  },
+  "25": {
+    "class_type": "ImageToMask",
+    "inputs": {
+      "image": [
+        "24",
+        0
+      ],
+      "channel": "red"
+    }
+  },
+  "26": {
+    "class_type": "GrowMask",
+    "inputs": {
+      "mask": [
+        "16",
+        0
+      ],
+      "expand": 6,
+      "tapered_corners": true
+    }
+  },
+  "27": {
+    "class_type": "SetLatentNoiseMask",
+    "inputs": {
+      "samples": [
+        "22",
+        0
+      ],
+      "mask": [
+        "26",
+        0
+      ]
+    }
+  },
+  "100": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "19",
+        0
+      ],
+      "positive": [
+        "20",
+        0
+      ],
+      "negative": [
+        "21",
+        0
+      ],
+      "latent_image": [
+        "27",
+        0
+      ],
+      "seed": 81788929,
+      "steps": 36,
+      "cfg": 4,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.32
+    }
+  },
+  "101": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "100",
+        0
+      ],
+      "vae": [
+        "4",
+        2
+      ]
+    }
+  },
+  "102": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "101",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 256,
+      "height": 256,
+      "crop": "disabled"
+    }
+  },
+  "103": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": {
+      "destination": [
+        "5",
+        0
+      ],
+      "source": [
+        "102",
+        0
+      ],
+      "x": 224,
+      "y": 48,
+      "resize_source": false,
+      "mask": [
+        "25",
+        0
+      ]
+    }
+  },
+  "104": {
+    "class_type": "JoinImageWithAlpha",
+    "inputs": {
+      "image": [
+        "103",
+        0
+      ],
+      "alpha": [
+        "5",
+        1
+      ]
+    }
+  },
+  "105": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "DesktopAgent/character_stage3_side_hair_repair_live_attempt_032_d032",
+      "images": [
+        "104",
+        0
+      ]
+    }
+  }
+}
